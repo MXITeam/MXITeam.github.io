@@ -1,0 +1,156 @@
+{
+  "zh": {
+    "subtitle": "让机器人在行动之前，先检验动作的物理后果。",
+    "nav": [
+      "方法",
+      "真实世界",
+      "实验",
+      "持续进化"
+    ],
+    "intro": [
+      "机器人可以理解“把笔放进笔筒”，但执行这句话还需要解决许多具体问题。夹爪从哪里接近？笔被提起时会不会滑落？松手后，它会落进笔筒，还是碰到边缘？这些问题取决于物体的形状、接触和运动；同一条指令在不同的桌面上，可能需要不同的动作。",
+      "我们正在研究如何让机器人在执行前检验这些动作。SimWorld as Policy 从观测中构建可交互的仿真场景，让候选动作在独立的场景副本中运行，再利用预测到的结果选择或修改动作。机器人执行后，新的观测会成为下一轮试演的起点。",
+      "目前，我们用桌面整理、三层搭塔和倒水等案例，研究从场景构建到执行的不同环节。早期实验也暴露了预测中的问题：在搭塔时，把下方积木固定住，会使一些原本不稳定的放置看起来成功。这样的误差帮助我们确定重建需要保留哪些物理性质，以及后续评测应该检验什么。"
+    ],
+    "heroTitle": "桌面整理中的场景构建与动作试演",
+    "heroCaption": "演示从相机观测出发，检索并调整物体资产，再比较候选动作。注意场景如何随着任务被构建出来，以及不同动作如何从同一个初始状态开始。视频为 1.5 倍速。",
+    "motivationTitle": "为什么在决策时运行仿真？",
+    "motivation": [
+      "考虑在两块积木上放第三块积木。机械臂可以准确地到达目标位置，却在放置过程中推动下方的积木；也可能在松手的一刻看起来成功，随后整座塔才倒下。因此，检验一个放置动作需要看到接触之后的结果，包括夹爪离开后物体是否仍然稳定。",
+      "仿真提供了一种在执行前检查这些结果的方式。机器人可以试验不同的接近方向、释放高度和退手路径，而每次试验都从当前场景的一个独立副本开始。我们的研究问题是：从观测构建出来的场景，能否准确到足以帮助机器人做出这样的动作选择？"
+    ],
+    "methodTitle": "SimWorld 如何选择动作",
+    "method": [
+      "我们将机器人实际执行任务的环境记为 W1，将用来试演的仿真环境记为 W2。W1 可以是评测中的执行环境，也可以是真实机器人所在的环境。每轮决策开始时，系统根据任务、相机观测和机器人状态构建 W2；候选动作随后被转换为机器人可以执行的控制指令。",
+      "每个候选在独立的 W2 中运行。一次抓取需要经过接近、闭合夹爪和抬起；一次放置还需要经过松手、退手和稳定性检查。试演得到的碰撞、滑落或支撑变化，可以用于筛除候选，也可以指出下一次应修改动作的哪个部分。选中的动作片段在 W1 中执行后，系统重新观测，再开始下一轮决策。"
+    ],
+    "reconstruction": [
+      "构建这样的场景，需要区分可见表面与参与接触计算的几何。外观相似的两个模型可能有不同的夹持厚度，或者不同的支撑面。我们保留目标物体、目的位置，以及可能影响动作的障碍和支撑物；对于搭塔任务，这包括下方能够移动的积木。",
+      "下面的飞机实验展示了从多视角观测恢复几何，再回放机器人动作的过程。交互记录让我们能够检查静态图像无法直接说明的事情：夹爪是否抓住物体、物体如何随手运动，以及松开后怎样落下。这个试验使用由恢复场景渲染的深度，属于重建流程的开发实验。"
+    ],
+    "reconTitle": "从观测到可执行的重建场景",
+    "reconCaption": "TRAIN 301 飞机实验：原始 RGB、重建几何与动作轨迹的对照。深度来自恢复的观测场景；该片段不代表原生传感器深度上的留出评测。",
+    "tasksTitle": "把动作连接成完整任务",
+    "tasks": [
+      "连续任务会让预测问题变得更困难。搭完第一层后，机器人面对的是一个已经被自己改变过的场景。第二次放置必须保留第一层的稳定性，第三次放置又依赖前两层的状态。只在任务开始时重建一次场景，无法反映这些变化。",
+      "下方是三层搭塔的完整执行录像。观察每次释放与退手：它们既决定当前放置是否完成，也决定下一步还有哪些可用的支撑条件。我们用这类连续任务检查整个执行过程，研究局部的动作判断如何影响最终结果。"
+    ],
+    "towerTitle": "三层搭塔",
+    "towerCaption": "RoboColiseum 执行环境中的完整任务录像，12 倍速。这里展示的是 W1 仿真执行；任务结果以执行环境中的状态为准。",
+    "realTitle": "在真实世界中执行",
+    "real": [
+      "真实机器人给这套方法提出了更严格的要求。相机没有看到的表面仍然会影响接触，物体的摩擦和质量也无法从一张图像中唯一确定。一个在仿真里成功的动作，需要经过实际执行才能知道预测是否成立。",
+      "下面的倒水视频展示了谐物仿真与双臂真机的任务对照。相比刚体放置，倒水还涉及容器姿态和流体运动：倾斜角度与持续时间会影响水如何离开容器。我们用这个具体案例讨论仿真与现实之间需要对齐的交互过程。视频展示了 Sim2Real 实践，尚不能给出跨物体、跨场景的成功率。",
+      "对于 SimWorld，执行后的观测同样属于决策过程。我们希望用实际运动检查预测，更新当前场景，再重新评估下一段动作。这样，长程任务可以不断利用已经发生的交互，而不必假设最初构建的场景始终准确。"
+    ],
+    "realVideoTitle": "倒水的仿真与真机对照",
+    "realVideoCaption": "视频依次展示仿真和真实双臂机器人中的倒水过程，2 倍速。请关注容器运动与出水过程；它展示的是单项任务，不是统计评测。",
+    "resultsTitle": "实验告诉了我们什么",
+    "results": [
+      "我们首先看完整系统在 RoboColiseum 上的表现。2026 年 11 月 11 日的榜单快照中，MXI-SimWorld v0 Preview 的综合得分为 0.9656；四个分项覆盖指令跟随、空间推理、通用操作和鲁棒性。下面的图使用榜单分数乘以 100，保留各分项的结果。",
+      "总榜成绩描述的是系统表现。要理解物理试演是否有帮助，还需要控制其他因素，单独检查预测中的误差，以及这些误差是否改变了最终选中的动作。我们在搭塔上进行了这样的诊断。"
+    ],
+    "scoreLabels": [
+      "综合",
+      "指令跟随",
+      "空间推理",
+      "通用操作",
+      "鲁棒性"
+    ],
+    "scoreNote": "榜单分数 × 100，非回合成功率。图内更新日期为 2026 年 11 月 10 日，引用快照日期为 11 月 11 日。",
+    "diagnosticTitle": "支撑物能否移动，会改变预测",
+    "diagnostic": [
+      "我们保持机器人指令、几何、材料和求解设置一致，只改变下方支撑物是否能够移动。在第三层放置的 24 次配对测试中，可移动支撑的参考仿真出现了 5 次失败，而固定支撑的近似仿真把其中 4 次判为了成功。固定下层积木会使某些不稳定的放置看起来可行。",
+      "这说明，重建需要保留与动作有关的支撑动力学。不过，在本批 16 次候选菜单与重复组合中，预先规定的选择器和居中放置基线都选到了成功动作。因此，这个实验揭示了预测误差，还没有证明选择器能够提高任务成功率。",
+      "飞机抓取实验也保留了预测不一致的例子。下面的对照包含共同成功、共同失败，以及两种方向的误判。我们希望通过这些失败了解重建保留了哪些交互性质、又遗漏了哪些性质。"
+    ],
+    "diagnosticCaption": "相同动作在近似源场景与 RGB-D 重建场景中的抓取结果。选例同时保留一致结果与误判；它们是配对回放诊断，不是原生基准测试结果。",
+    "evolutionTitle": "机器人如何从持续交互中改进？",
+    "evolution": [
+      "每次执行都会留下两类信息：当前世界变成了什么样，以及先前的预测在哪里出了错。前者可以用于下一轮场景更新；后者则为检查物体几何、接触参数和动作选择提供依据。对我们来说，持续进化首先需要把这些具体的交互记录保留下来，并让它们影响后续决策。",
+      "资产库与技能库提供了复用这些记录的方式。遇到相似物体时，可以从已有几何和物理配置开始；遇到相似操作时，可以检索抓取点与相对运动作为候选起点。新的布局仍然需要重新验证。例如，一个在桌面上成功的放置动作，放到可移动的支撑物上就可能失效。",
+      "我们接下来需要检验的是，这种积累能否在未见过的任务上减少搜索时间并提高成功率。技术报告给出了直接执行、利用已有观测进行反思、加入 W2 筛选，以及利用 W2 反馈修改动作的配对比较协议。相关对照尚未完成；完成这些实验后，才能区分收益来自物理反馈、候选数量，还是额外的计算时间。",
+      "计算成本也是其中的一部分。更长的试演可以发现延迟滑落，更细的步长可能改善接触检验，但感知、重建和候选生成同样占用决策时间。我们希望在报告任务结果的同时测量这些开销，确定机器人在什么时候值得多试一次，什么时候应该执行并获取新的观测。"
+    ],
+    "reportLabel": "技术报告（11 月 16 日草稿）",
+    "reportNote": "报告包含方法、诊断实验及待完成的比较协议；报告内的榜单表使用较早快照。",
+    "methodCaption": "策略流程：从观测构建场景，在独立副本中试演，再将选中的动作交给执行环境。执行反馈用于下一轮更新。图中的副本数量与资产参数用于解释方法。"
+  },
+  "en": {
+    "subtitle": "Testing the physical consequences of an action before a robot executes it.",
+    "nav": [
+      "Method",
+      "Real world",
+      "Experiments",
+      "Evolution"
+    ],
+    "intro": [
+      "A robot can understand the instruction “put the pen in the holder” and still have several problems to solve. Where should the gripper approach? Will the pen slip when lifted? Will it fall into the holder or strike the rim? The answers depend on geometry, contact and motion. The same instruction can require different actions on a different desk.",
+      "We are studying how robots can test these actions before executing them. SimWorld as Policy constructs an interactive simulation from observations, runs candidate actions in independent copies of that scene, and uses the predicted outcomes to select or revise an action. After execution, a new observation provides the starting point for the next round of trials.",
+      "Our current examples span desk organization, three-layer stacking and pouring, examining different parts of the process from scene construction to execution. Early experiments also expose errors in prediction. In stacking, fixing the lower blocks can make an unstable placement appear successful. Errors like these help us determine which physical properties a reconstruction needs to preserve and what subsequent evaluations should test."
+    ],
+    "heroTitle": "Building a scene and testing actions for desk organization",
+    "heroCaption": "The demonstration starts from camera observations, retrieves and adjusts object assets, and compares candidate actions. Watch how the scene is assembled for the task and how alternatives begin from the same initial state. Playback is 1.5×; annotations are in Chinese.",
+    "motivationTitle": "Why run simulation during a decision?",
+    "motivation": [
+      "Consider placing a third block on a tower. A robot can reach the intended position precisely and still push the lower blocks out of place. A placement might also appear successful at release, only for the tower to collapse after the gripper retreats. Evaluating that action requires following its consequences beyond the moment of contact.",
+      "Simulation offers a way to check these consequences before execution. Different approaches, release heights and retreat paths can each be tested from an independent copy of the current scene. The question we study is whether a world reconstructed from observations can be accurate enough to help a robot make these choices."
+    ],
+    "methodTitle": "How SimWorld selects an action",
+    "method": [
+      "We call the environment where the task is executed W1 and the simulation used for trials W2. W1 may be a benchmark execution environment or the environment of a physical robot. At each decision, the task, camera observations and robot state are used to construct W2. Proposed motions are converted into commands that the robot can execute.",
+      "Each candidate runs in an independent W2. A grasp includes approach, gripper closure and lift; a placement also includes release, retreat and a check for stability. Collisions, slips and changes in support can reject a candidate or indicate which part of the motion to revise. An accepted action segment is executed in W1, followed by a new observation and another decision."
+    ],
+    "reconstruction": [
+      "Constructing this world requires distinguishing visible surfaces from the geometry used for contact. Two visually similar models may have different thicknesses at a grasp point or different supporting surfaces. We retain the target, destination, and obstacles and supports that can affect the motion. In stacking, this includes lower blocks that are free to move.",
+      "The airplane pilot below reconstructs geometry from multiple views and replays robot commands. Interaction records let us examine properties that a static image cannot establish: whether the gripper acquires the object, how it moves with the hand, and what happens at release. This development experiment uses depth rendered from a recovered observation scene."
+    ],
+    "reconTitle": "From observations to an executable reconstruction",
+    "reconCaption": "TRAIN 301 airplane pilot: RGB observations, reconstructed geometry and action traces. Depth is rendered from a recovered observation scene; this is not a held-out evaluation using native sensor depth.",
+    "tasksTitle": "Connecting actions into complete tasks",
+    "tasks": [
+      "Longer tasks make prediction harder. After the first placement, the robot is working in a scene it has changed. The second placement must preserve the first layer, and the third depends on both lower layers. A scene constructed only at the beginning cannot account for all of these changes.",
+      "The video below shows a complete three-layer tower execution. Watch each release and retreat: these determine both whether the current placement is complete and which supports are available for the next step. We use continuous tasks like this to examine how local action decisions affect the final outcome."
+    ],
+    "towerTitle": "Building a three-layer tower",
+    "towerCaption": "A complete task recording in the RoboColiseum execution environment, at 12× speed. This is a W1 simulation execution; task outcomes are determined in that environment.",
+    "realTitle": "Executing in the real world",
+    "real": [
+      "A physical robot places further demands on this approach. Unobserved surfaces still affect contact, and an image cannot uniquely determine an object's friction or mass. An action that succeeds in simulation must be executed before we know whether its prediction holds.",
+      "The pouring video below compares Xiewu simulation with a physical dual-arm robot. Pouring involves fluid motion as well as container pose: the angle and duration of a tilt affect how water leaves the container. We use this example to examine the interactions that must correspond between simulation and reality. It demonstrates a specific Sim2Real task; it does not yet provide a success rate across objects or environments.",
+      "For SimWorld, observations after execution are part of the decision process. Our aim is to check predictions against observed motion, update the current scene, and reevaluate the next action segment. A longer task can then use the interactions that have already occurred, without assuming that its initial reconstruction remains accurate."
+    ],
+    "realVideoTitle": "Pouring in simulation and on a physical robot",
+    "realVideoCaption": "The video shows simulated and physical dual-arm pouring in sequence, at 2× speed. Watch the container motion and water flow. This is a task demonstration, not a statistical evaluation.",
+    "resultsTitle": "What do the experiments tell us?",
+    "results": [
+      "We first look at the complete system on RoboColiseum. In the November 11, 2026 leaderboard snapshot, MXI-SimWorld v0 Preview has an overall score of 0.9656. The four categories cover instruction following, spatial reasoning, general manipulation and robustness. The chart below reports each score multiplied by 100.",
+      "An overall score describes system performance. Understanding the contribution of physical trials also requires controlled experiments: which predictions are wrong, and do those errors change the action selected? We examine these questions in a stacking diagnostic."
+    ],
+    "scoreLabels": [
+      "Overall",
+      "Instruction Following",
+      "Spatial Reasoning",
+      "General Manipulation",
+      "Robustness"
+    ],
+    "scoreNote": "Leaderboard scores × 100, not episode success rates. The image is dated November 10, 2026; the cited snapshot is from November 11.",
+    "diagnosticTitle": "Whether a support can move changes the prediction",
+    "diagnostic": [
+      "We hold robot commands, geometry, materials and solver settings fixed, and change whether lower supports can move. Across 24 paired third-layer tests, the movable-support reference simulation produces five failures. The fixed-support approximation incorrectly accepts four of them. Fixing the lower blocks can make unstable placements appear feasible.",
+      "This supports retaining the support dynamics relevant to an action. However, both the prespecified selector and a center-placement baseline choose successful actions in all 16 menu-repeat comparisons in this batch. The experiment identifies prediction errors; it has not established an improvement in task success from action selection.",
+      "Our airplane grasp comparisons also retain disagreement. The examples below include shared successes, shared failures, and errors in both directions. These failures help us examine which interaction properties the reconstruction preserves and which it misses."
+    ],
+    "diagnosticCaption": "Matched commands in an approximate source scene and an RGB-D reconstruction. Selected examples retain agreements and prediction errors. These are paired replay diagnostics, not native benchmark outcomes.",
+    "evolutionTitle": "How can a robot improve through continued interaction?",
+    "evolution": [
+      "Each execution provides two kinds of information: the state the world has reached and the errors in the preceding prediction. The first informs the next scene update. The second gives us evidence for examining geometry, contact parameters and action choices. For us, continuous evolution starts with retaining these interaction records and allowing them to inform later decisions.",
+      "Asset and skill libraries provide a way to reuse this experience. A similar object can start from an existing geometry and physics configuration. A similar manipulation can retrieve grasp points and relative motions as candidate starting points. A new arrangement still needs validation: a placement that worked on a table may fail on a movable support.",
+      "We next need to measure whether accumulating this experience reduces search time and improves success on unseen tasks. The technical report specifies paired comparisons of direct execution, reflection using available observations, W2 screening, and revision using W2 feedback. Those comparisons remain to be completed. They are needed to distinguish benefits from physical feedback, additional candidates and additional computation.",
+      "Computation is part of this question. Longer trials can reveal delayed slips, and smaller time steps may improve contact checks, but perception, reconstruction and proposal generation also take time. We want to measure these costs alongside task outcomes to establish when a robot should run another trial and when it should act and obtain a new observation."
+    ],
+    "reportLabel": "Technical report (November 16 draft)",
+    "reportNote": "The report contains the method, diagnostic experiments and prospective comparison protocols. Its leaderboard table uses an earlier snapshot.",
+    "methodCaption": "The policy loop constructs a scene from observations, tests actions in independent copies, and sends a selected action to the execution environment. Execution feedback informs the next update. Copy counts and asset parameters illustrate the method."
+  }
+}
