@@ -29,13 +29,13 @@ for lang,c in CONTENT.items():
  results=f'<section class="reading" id="results"><h2>{escape(c["resultsTitle"])}</h2>\n{paras(c["results"][:1])}\n<div class="score-chart">{bars}</div>\n<p class="caption">{escape(c["scoreNote"])} {links}</p>\n{paras(c["results"][1:])}\n<h3>{escape(c["diagnosticTitle"])}</h3>\n{paras(c["diagnostic"])}</section>'
  pieces=[
  f'''<!doctype html>
-<html lang="{'zh-CN' if zh else 'en'}" data-theme="light">
+<html lang="{'zh-CN' if zh else 'en'}" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script>try {{ if (localStorage.getItem('mxi-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; }} catch (_) {{}}</script>
+<script>try {{ if (localStorage.getItem('mxi-theme') === 'light') document.documentElement.dataset.theme = 'light'; }} catch (_) {{}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{escape(c['subtitle'])}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://mxiteam.github.io/simworld/{'zh/' if zh else ''}">
 <link rel="alternate" hreflang="en" href="https://mxiteam.github.io/simworld/">
 <link rel="alternate" hreflang="zh-CN" href="https://mxiteam.github.io/simworld/zh/">
