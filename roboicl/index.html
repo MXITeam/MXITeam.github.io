@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="scenes.css">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="editorial.css?v=2"><link rel="stylesheet" href="mxi.css?v=11">
-<link rel="stylesheet" href="context-loop.css?v=18"><link rel="stylesheet" href="report.css?v=6"><script type="module" src="report.js?v=3"></script>
+<link rel="stylesheet" href="context-loop.css?v=18"><link rel="stylesheet" href="report.css?v=7"><script type="module" src="report.js?v=3"></script>
 <link rel="preload" href="../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="context-loop.js?v=19"></script>
 <script src="opening.js?v=9" defer></script>
@@ -21,16 +21,21 @@
 </head>
 <body>
 <a class="skip-link" href="#article">Skip to article</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="../" aria-label="MXI home"><img src="../assets/mxi-logo.png" width="42" height="42" alt=""><span class="brand-separator">·</span><span>MXI</span></a><div class="header-actions"><a class="header-research" href="../#projects">Projects</a><a class="header-github" href="https://github.com/Embodied-RSI/RoboICL">RoboICL code ↗</a><button class="theme-toggle" type="button" aria-label="Switch theme">◐</button></div></div></header>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="../" aria-label="MXI home"><img src="../assets/mxi-logo.png" width="42" height="42" alt=""><span class="brand-separator">·</span><span>MXI</span></a><div class="header-actions"><a class="header-research" href="../#projects">Projects</a><a class="header-github" href="https://github.com/Mosi-AI/RoboICL">RoboICL code ↗</a><button class="theme-toggle" type="button" aria-label="Switch theme">◐</button></div></div></header>
 <main id="article">
 
 <nav class="contents" aria-label="Article sections">
 <button class="contents-toggle" aria-expanded="false" aria-controls="section-links">On this page <span aria-hidden="true">＋</span></button>
-<div id="section-links"><span class="contents-label">In this article</span><a href="#showreel">In action</a><a href="#background">Overview</a><a href="#context-loop">Context loop</a><a href="#method">Wrist guides</a><a href="#triangulation">Triangulation</a><a href="#execution">Execution</a><a href="#results">Results</a><a href="#ablation">Ablation</a><a href="#simplicity">Simplicity</a><a href="#next">Outlook</a><a href="#reference">Reference</a></div>
+<div id="section-links"><span class="contents-label">In this article</span><a href="#showreel">In action</a><a href="#background">Overview</a><a href="#context-loop">Context loop</a><a href="#method">Wrist guides</a><a href="#triangulation">Triangulation</a><a href="#execution">Execution</a><a href="#results">Results</a><a href="#ablation">Ablation</a><a href="#simplicity">Simplicity</a><a href="#next">Outlook</a><a href="#reference">References</a></div>
 </nav>
 <div class="article-head wrap">
 <div class="edition"><span>MXI Research</span><span>November 2026</span></div>
 <div class="hero-title-row"><h1 class="mxi-title"><span class="mxi-name"><span class="mxi-emphasis">MXI</span>-RoboICL:</span> Geometry-aware embodied in-context learning</h1></div>
+<div class="research-links" aria-label="Paper and references">
+<!-- MXI paper: replace the disabled span with an anchor to the new arXiv abstract URL when available. -->
+<span class="paper-pending" aria-disabled="true"><span>Paper · arXiv</span><small>Coming soon</small></span>
+<a href="#reference">References <span aria-hidden="true">↓</span></a>
+</div>
 </div>
 <section id="showreel" class="showreel wrap" aria-label="MXI-RoboICL in action">
 <figure class="showreel-figure">
@@ -42,7 +47,7 @@
 </figure>
 </section>
 <section id="background" class="opening-overview wrap" aria-label="Overview">
-<p class="overview-lead">MXI-RoboICL improves how a robot uses a demonstration through demonstration-focused context allocation, observation-aligned camera geometry, and visual and numerical grasp references. A frozen vision-language model uses these inputs to generate bimanual action sequences from a single demonstration and execution feedback, without task-specific parameter updates.</p>
+<p class="overview-lead">MXI-RoboICL improves how a robot uses a demonstration through demonstration-focused context allocation, observation-aligned camera geometry, and visual and numerical grasp references. A frozen vision-language model uses these inputs to generate bimanual action sequences from a single demonstration and execution feedback, without task-specific parameter updates.<sup class="reference-cite"><a href="#ref-roboicl" aria-label="Reference 1: original RoboICL">[1]</a></sup></p>
 <p>MXI allocates more of the available image context to expert transitions while retaining a shorter history of online interactions. Each wrist image stays associated with the camera pose and robot state recorded at capture time. Projected grasp-center and finger-pad guides, together with numerical geometry fields, provide a consistent reference in both demonstration and current-episode images. These inputs connect the demonstrated procedure to the robot’s own grasp geometry as the scene changes.</p>
 <p>Across <strong>34 RoboDojo tasks</strong>, MXI-RoboICL achieves a category-balanced score of <strong>75.93</strong>. On the <strong>22 tasks shared with the original RoboICL Report</strong>, it improves the category-balanced score by <strong>28.32 points</strong>. The accompanying studies examine context allocation, geometric consistency, demonstration choice, and sensitivity to scoring-related information. Multi-view localization and route assistance are evaluated as optional extensions to the core policy.</p>
 </section>
@@ -263,6 +268,14 @@
 <div class="table-scroll"><table><thead><tr><th>Task</th><th>Scenes</th><th class="mxi-score">RoboICL<br>original → reduced</th><th>Q0<br>original → reduced</th><th>Difference in score changes</th></tr></thead><tbody><tr><td>Build Tower</td><td>7</td><td class="mxi-score">64.3 → 100.0</td><td>67.1 → 58.6</td><td>+44.3</td></tr><tr><td>Fasten Screws</td><td>7</td><td class="mxi-score">62.9 → 70.0</td><td>48.6 → 50.0</td><td>+5.7</td></tr><tr><td>Insert Tubes</td><td>6</td><td class="mxi-score">76.7 → 80.0</td><td>43.3 → 66.7</td><td>−20.0</td></tr><tr><td>Play Stacking Toy</td><td>3</td><td class="mxi-score">30.0 → 26.7</td><td>53.3 → 53.3</td><td>−3.3</td></tr><tr><td>Organize Table</td><td>2</td><td class="mxi-score">100.0 → 87.5</td><td>87.5 → 75.0</td><td>0.0</td></tr></tbody></table></div><p class="small">All 25 scenes have scores under both input conditions for both methods. The last column is RoboICL’s score change minus Q0’s, calculated before rounding; positive values favor RoboICL. The results vary by task, and the interventions remove different information, so this is not a matched test of an identical input field.</p></section>
 <section id="simplicity"><h2>Compact task specification</h2><div class="report-score"><div><small>Tasks with no additional task note</small><strong>22 / 34</strong></div><p>Across 34 archived task configurations, the median policy specification contains 6,258 characters of shared instructions, tool schemas, and additional task notes. This is 76.3% fewer characters than Q0 and 84.5% fewer than HexaShell in the same audit. Most MXI configurations use the shared specification without an additional task note.</p></div><p>This comparison measures the written policy specification, not the full model input. Runtime requests also include demonstrations, observation history, robot state, and geometry. Three archived requests using 12 demonstration windows and up to 12 online interactions contain 161,162–205,786 text characters. A compact specification therefore does not imply a small runtime context or lower API cost.</p></section>
 <section id="next"><h2>Limitations and outlook</h2><p>Geometric references make the robot’s nominal grasp region explicit, but successful manipulation also depends on target identity, stable contact, object support, and recovery. Recorded failures include a holder being disturbed during a grasp and geometrically consistent estimates on the wrong object. The policy must assess new images and execution receipts after each action chunk to decide whether to continue, correct, or recover.</p></section>
-<section class="references" id="reference"><h2>Reference</h2><p class="paper-reference"><cite>MXI-RoboICL.</cite> <span>arXiv preprint, 2026.</span></p><!-- Add the arXiv URL to this citation when the paper is available. --></section>
+<section class="references" id="reference"><h2>References</h2>
+<p class="small">The RoboICL framework and selected related work on multimodal in-context learning and robot control.</p>
+<ol class="reference-list">
+<li id="ref-roboicl"><div class="reference-entry"><a href="https://arxiv.org/abs/2609.34261"><cite>RoboICL: Embodied In-Context Learning with GPT-6 Astra</cite></a><span class="reference-authors">Liu et al., 2026 · arXiv:2609.34261</span><p>The observation–action–receipt interface and anchored interaction memory that MXI extends.</p></div></li>
+<li id="ref-frozen"><div class="reference-entry"><a href="https://proceedings.neurips.cc/paper_files/paper/2021/hash/01b7575c38dac42f3cfb7d500438b875-Abstract.html"><cite>Multimodal Few-Shot Learning with Frozen Language Models</cite></a><span class="reference-authors">Tsimpoukelli et al., 2021 · NeurIPS 34</span><p>Few-shot visual and language learning with a frozen language model and a trained image encoder.</p></div></li>
+<li id="ref-instant"><div class="reference-entry"><a href="https://openreview.net/forum?id=cD4Qop8N8X"><cite>Instant Policy: In-Context Imitation Learning via Graph Diffusion</cite></a><span class="reference-authors">Vosylius and Johns, 2025 · ICLR</span><p>A graph-diffusion policy that conditions robot actions on demonstrations supplied in context.</p></div></li>
+<li id="ref-ricl"><div class="reference-entry"><a href="https://proceedings.mlr.press/v305/sridhar25a.html"><cite>RICL: Adding In-Context Adaptability to Pre-Trained Vision-Language-Action Models</cite></a><span class="reference-authors">Sridhar et al., 2025 · CoRL · PMLR 305:5022–5038</span><p>A fine-tuning approach that equips a pretrained VLA with demonstration-conditioned adaptation.</p></div></li>
+<li id="ref-codepolicies"><div class="reference-entry"><a href="https://doi.org/10.1109/ICRA48891.2023.10160591"><cite>Code as Policies: Language Model Programs for Embodied Control</cite></a><span class="reference-authors">Liang et al., 2023 · ICRA · pp. 9493–9500</span><p>Language models generate robot programs that combine perception outputs and control APIs.</p></div></li>
+</ol></section>
 </article></div></main><footer class="wrap"><a href="../">MXI: Mathematics × Intelligence</a><span>© 2026 MXI Research</span></footer>
 </body></html>
