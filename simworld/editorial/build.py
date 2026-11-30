@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 import json,re
+from grasp_figure import grasp_figure
 ROOT=Path(__file__).resolve().parents[1]
 CONTENT=json.loads((ROOT/'editorial/content.json').read_text())
 SCORES=[96.56,99.65,99.79,86.97,99.85]
@@ -45,6 +46,7 @@ for lang,c in CONTENT.items():
 <link rel="stylesheet" href="{host}assets/styles.c7ca676ddd0a.css">
 <link rel="stylesheet" href="{prefix}diagram.css">
 <link rel="stylesheet" href="{prefix}article.css?v=2">
+<link rel="stylesheet" href="{prefix}grasp-study.css?v=1">
 </head>
 <body class="research-article">
 <a class="skip-link" href="#top">{'跳到正文' if zh else 'Skip to content'}</a>
@@ -66,13 +68,14 @@ for lang,c in CONTENT.items():
  section('real-world',c['realTitle'],c['real']),
  video('media/pr/pouring-sim2real.mp4','media/pr/pouring-sim2real.jpg',c['realVideoTitle'],c['realVideoCaption']),
  results,
- f'<figure class="wide research-image"><img src="{prefix}media/pr/grasp-outcomes.png" alt="{escape(c["diagnosticCaption"])}" loading="lazy"><figcaption>{escape(c["diagnosticCaption"])}</figcaption></figure>',
+ grasp_figure(prefix,zh,c["diagnosticCaption"]),
  section('evolution',c['evolutionTitle'],c['evolution']),
  f'''<div class="reading report-note" id="report"><a href="{prefix}resources/technical-report.pdf">{escape(c['reportLabel'])}</a><p>{escape(c['reportNote'])}</p></div>
 <footer class="reading blog-footer"><span>MXI · Simulation World as Policy</span><a href="#top">{'返回顶部' if zh else 'Back to top'}</a></footer>
 </main>
 <script src="{prefix}app.js?v=60" defer></script>
 <script src="{prefix}article.js?v=2" defer></script>
+<script src="{prefix}grasp-study.js?v=1" defer></script>
 </body>
 </html>'''
  ]

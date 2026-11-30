@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../../assets/styles.c7ca676ddd0a.css">
 <link rel="stylesheet" href="../diagram.css">
 <link rel="stylesheet" href="../article.css?v=2">
+<link rel="stylesheet" href="../grasp-study.css?v=1">
 </head>
 <body class="research-article">
 <a class="skip-link" href="#top">跳到正文</a>
@@ -188,7 +189,55 @@
 <p>我们保持机器人指令、几何、材料和求解设置一致，只改变下方支撑物是否能够移动。在第三层放置的 24 次配对测试中，可移动支撑的参考仿真出现了 5 次失败，而固定支撑的近似仿真把其中 4 次判为了成功。固定下层积木会使某些不稳定的放置看起来可行。</p>
 <p>这说明，重建需要保留与动作有关的支撑动力学。不过，在本批 16 次候选菜单与重复组合中，预先规定的选择器和居中放置基线都选到了成功动作。因此，这个实验揭示了预测误差，还没有证明选择器能够提高任务成功率。</p>
 <p>飞机抓取实验也保留了预测不一致的例子。下面的对照包含共同成功、共同失败，以及两种方向的误判。我们希望通过这些失败了解重建保留了哪些交互性质、又遗漏了哪些性质。</p></section>
-<figure class="wide research-image"><img src="../media/pr/grasp-outcomes.png" alt="相同动作在近似源场景与 RGB-D 重建场景中的抓取结果。选例同时保留一致结果与误判；它们是配对回放诊断，不是原生基准测试结果。" loading="lazy"><figcaption>相同动作在近似源场景与 RGB-D 重建场景中的抓取结果。选例同时保留一致结果与误判；它们是配对回放诊断，不是原生基准测试结果。</figcaption></figure>
+<figure class="wide grasp-study" id="grasp-outcomes" data-grasp-study>
+<div class="grasp-heading"><div><span class="grasp-kicker">配对重放诊断</span><h3>抓取结果：预测与执行的对照</h3><p>相同机器人指令 · 近似源场景与 RGB-D 重建</p></div></div>
+<div class="grasp-shell">
+<div class="grasp-tabs" aria-label="选择抓取案例"><button type="button" id="grasp-tab-agree-success" data-grasp-case="agree-success" aria-controls="grasp-panel-agree-success">都成功</button><button type="button" id="grasp-tab-agree-failure" data-grasp-case="agree-failure" aria-controls="grasp-panel-agree-failure">都失败</button><button type="button" id="grasp-tab-false-success" data-grasp-case="false-success" aria-controls="grasp-panel-false-success">误判成功</button><button type="button" id="grasp-tab-false-failure" data-grasp-case="false-failure" aria-controls="grasp-panel-false-failure">误判失败</button></div>
+<section class="grasp-panel" id="grasp-panel-agree-success" aria-labelledby="grasp-tab-agree-success">
+<div class="grasp-parameters"><span>选定案例</span><dl><div><dt>偏移量</dt><dd>0 mm</dd></div><div><dt>质量</dt><dd>50 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>近似源场景</h4><span>对照执行</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>夹持成功</span></div>
+<svg class="grasp-frame" viewBox="15 104 348 270" role="img" aria-labelledby="grasp-image-agree-success-0"><title id="grasp-image-agree-success-0">都成功 · 近似源场景 · 夹持成功</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D 重建</h4><span>W2 预测</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>夹持成功</span></div>
+<svg class="grasp-frame" viewBox="15 402 348 270" role="img" aria-labelledby="grasp-image-agree-success-1"><title id="grasp-image-agree-success-1">都成功 · RGB-D 重建 · 夹持成功</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding agreement"><strong>预测一致</strong><p>两种场景中，飞机都被夹持。</p></div>
+</section><section class="grasp-panel" id="grasp-panel-agree-failure" aria-labelledby="grasp-tab-agree-failure">
+<div class="grasp-parameters"><span>选定案例</span><dl><div><dt>偏移量</dt><dd>−60 mm</dd></div><div><dt>质量</dt><dd>50 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>近似源场景</h4><span>对照执行</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>夹持失败</span></div>
+<svg class="grasp-frame" viewBox="419 104 348 270" role="img" aria-labelledby="grasp-image-agree-failure-0"><title id="grasp-image-agree-failure-0">都失败 · 近似源场景 · 夹持失败</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D 重建</h4><span>W2 预测</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>夹持失败</span></div>
+<svg class="grasp-frame" viewBox="419 402 348 270" role="img" aria-labelledby="grasp-image-agree-failure-1"><title id="grasp-image-agree-failure-1">都失败 · RGB-D 重建 · 夹持失败</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding agreement"><strong>预测一致</strong><p>两种场景中，飞机都未被夹持。</p></div>
+</section><section class="grasp-panel" id="grasp-panel-false-success" aria-labelledby="grasp-tab-false-success">
+<div class="grasp-parameters"><span>选定案例</span><dl><div><dt>偏移量</dt><dd>−10 mm</dd></div><div><dt>质量</dt><dd>300 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>近似源场景</h4><span>对照执行</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>夹持失败</span></div>
+<svg class="grasp-frame" viewBox="824 104 348 270" role="img" aria-labelledby="grasp-image-false-success-0"><title id="grasp-image-false-success-0">误判成功 · 近似源场景 · 夹持失败</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D 重建</h4><span>W2 预测</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>夹持成功</span></div>
+<svg class="grasp-frame" viewBox="824 402 348 270" role="img" aria-labelledby="grasp-image-false-success-1"><title id="grasp-image-false-success-1">误判成功 · RGB-D 重建 · 夹持成功</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding disagreement"><strong>预测不一致</strong><p>重建场景中飞机被夹持，但近似源场景中未被夹持。</p></div>
+</section><section class="grasp-panel" id="grasp-panel-false-failure" aria-labelledby="grasp-tab-false-failure">
+<div class="grasp-parameters"><span>选定案例</span><dl><div><dt>偏移量</dt><dd>−40 mm</dd></div><div><dt>质量</dt><dd>300 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>近似源场景</h4><span>对照执行</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>夹持成功</span></div>
+<svg class="grasp-frame" viewBox="1228 104 348 270" role="img" aria-labelledby="grasp-image-false-failure-0"><title id="grasp-image-false-failure-0">误判失败 · 近似源场景 · 夹持成功</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D 重建</h4><span>W2 预测</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>夹持失败</span></div>
+<svg class="grasp-frame" viewBox="1228 402 348 270" role="img" aria-labelledby="grasp-image-false-failure-1"><title id="grasp-image-false-failure-1">误判失败 · RGB-D 重建 · 夹持失败</title><image href="../media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding disagreement"><strong>预测不一致</strong><p>近似源场景中飞机被夹持，但重建场景中未被夹持。</p></div>
+</section>
+<div class="grasp-source"><span>保留原始实验帧</span><a href="../media/pr/grasp-outcomes.png">查看完整对照图</a></div>
+</div>
+<figcaption>相同动作在近似源场景与 RGB-D 重建场景中的抓取结果。选例同时保留一致结果与误判；它们是配对回放诊断，不是原生基准测试结果。</figcaption>
+</figure>
 <section class="reading" id="evolution">
 <h2>机器人如何从持续交互中改进？</h2>
 <p>每次执行都会留下两类信息：当前世界变成了什么样，以及先前的预测在哪里出了错。前者可以用于下一轮场景更新；后者则为检查物体几何、接触参数和动作选择提供依据。对我们来说，持续进化首先需要把这些具体的交互记录保留下来，并让它们影响后续决策。</p>
@@ -201,5 +250,6 @@
 </main>
 <script src="../app.js?v=60" defer></script>
 <script src="../article.js?v=2" defer></script>
+<script src="../grasp-study.js?v=1" defer></script>
 </body>
 </html>
