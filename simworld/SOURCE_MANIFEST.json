@@ -1,0 +1,52 @@
+{
+  "base_repository": "MXITeam/simulation-world-as-policy",
+  "base_ref": "5e26dbab310b9ec6ad156d614a2eca7371e88834",
+  "pr_source": "https://ncn2zo0abtur.feishu.cn/wiki/TM3Sw0pQBiEn7rkhRtacHJj9n5d",
+  "source_access": "Read and downloaded through the authorized Chrome session",
+  "leaderboard": {
+    "article_date": "2026-11-11",
+    "image_date": "2026-11-10",
+    "scores": {
+      "overall": 0.9656,
+      "instruction": 0.9965,
+      "spatial": 0.9979,
+      "manipulation": 0.8697,
+      "robustness": 0.9985
+    }
+  },
+  "media": [
+    {
+      "file": "simworld/media/pr/pouring-sim2real.mp4",
+      "bytes": 12510296,
+      "sha256": "d6c0ee71cb90ac740eeec18fe0bd00cdd12103235d45bd6d786d9878ea0cd488",
+      "source": "1011.AI PR document; original download without editing"
+    },
+    {
+      "file": "simworld/media/pr/desktop-rehearsal.mp4",
+      "bytes": 35373786,
+      "sha256": "ec475646ea96f25bb19b28905460b546c18a2ff1f2f34336ef3cc70bdacb2ac7",
+      "source": "1011.AI PR document; original download without editing"
+    }
+  ],
+  "technical_report": {
+    "file": "simworld/resources/technical-report.pdf",
+    "source": "simulation-world-as-policy/output/pdf/simworld_agent_comparison_draft.pdf",
+    "scope": "November 16 draft; support-dynamics diagnostics and approximate source/reconstruction replay comparisons; prospective ablations are not completed results"
+  },
+  "posters": {
+    "desktop-rehearsal.jpg": "Frame extracted at 19 seconds from desktop-rehearsal.mp4",
+    "pouring-sim2real.jpg": "Frame extracted at 8 seconds from pouring-sim2real.mp4"
+  },
+  "editorial_references": [
+    "https://www.pi.website/blog/pi0",
+    "https://www.pi.website/blog/pi05"
+  ],
+  "editorial_approach": "First-person research article: motivation, mechanism, task examples, controlled evidence, and open questions. Press document supplies media and archived scores only.",
+  "site_integration": {
+    "repository": "MXITeam/MXITeam.github.io",
+    "base_commit": "c842697a2d554b386d5710f353c62205cf89f611",
+    "english_url": "https://mxiteam.github.io/simworld/",
+    "chinese_url": "https://mxiteam.github.io/simworld/zh/",
+    "style": "Existing homepage logo, navigation, system typography and persisted light/dark theme"
+  }
+}
