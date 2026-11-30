@@ -13,7 +13,7 @@
 <title>Simulation World as Policy — MXI Research</title>
 <link rel="stylesheet" href="../assets/styles.c7ca676ddd0a.css">
 <link rel="stylesheet" href="diagram.css">
-<link rel="stylesheet" href="article.css">
+<link rel="stylesheet" href="article.css?v=2">
 </head>
 <body class="research-article">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -26,35 +26,31 @@
       </a>
       <div class="header-actions">
         <a class="header-research" href="../#projects">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           Projects
         </a>
-        <a class="header-github" href="https://github.com/MXITeam" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          Open Source <span aria-hidden="true">↗</span>
+        <a class="header-github" href="https://github.com/MXITeam/simulation-world-as-policy" target="_blank" rel="noopener noreferrer">
+          SimWorld code <span aria-hidden="true">↗</span>
         </a>
         <a class="article-language" href="zh/">中文</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme" aria-pressed="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme" aria-pressed="false">◐
         </button>
       </div>
     </div>
   </header>
 
 <main id="top">
-<div class="reading blog-title">
-<p class="eyebrow">MXI RESEARCH</p>
-<h1>Simulation World as Policy</h1>
-<p class="blog-subtitle">Testing the physical consequences of an action before a robot executes it.</p>
-<div class="byline"><span>MXI Team</span><a href="resources/technical-report.pdf">Technical report</a><a href="https://github.com/MXITeam/simulation-world-as-policy">GitHub</a></div>
+<nav class="contents" aria-label="Article sections"><button class="contents-toggle" type="button" aria-expanded="false" aria-controls="section-links">On this page<span aria-hidden="true">＋</span></button><div id="section-links"><span class="contents-label">In this article</span><a href="#showreel">In action</a><a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#tasks">Tasks</a><a href="#real-world">Real-world execution</a><a href="#results">Results</a><a href="#evolution">Continual evolution</a><a href="#report">Technical report</a></div></nav>
+<div class="wide article-head">
+<div class="edition"><span>MXI Research</span><span>November 2026</span></div>
+<div class="hero-title-row"><h1><span class="project-name"><b>MXI</b>-SimWorld:</span> Simulation World as Policy</h1></div>
 </div>
-<figure class="wide film">
+<section id="showreel" aria-label="In action"><figure class="wide film">
 <video controls muted playsinline preload="metadata" poster="media/pr/desktop-rehearsal.jpg" aria-label="Building a scene and testing actions for desk organization"><source src="media/pr/desktop-rehearsal.mp4" type="video/mp4"></video>
 <figcaption><strong>Building a scene and testing actions for desk organization</strong><span>The demonstration starts from camera observations, retrieves and adjusts object assets, and compares candidate actions. Watch how the scene is assembled for the task and how alternatives begin from the same initial state. Playback is 1.5×; annotations are in Chinese.</span></figcaption>
-</figure>
-<div class="reading introduction"><p>A robot can understand the instruction “put the pen in the holder” and still have several problems to solve. Where should the gripper approach? Will the pen slip when lifted? Will it fall into the holder or strike the rim? The answers depend on geometry, contact and motion. The same instruction can require different actions on a different desk.</p>
+</figure></section>
+<section class="reading introduction" id="overview"><p>A robot can understand the instruction “put the pen in the holder” and still have several problems to solve. Where should the gripper approach? Will the pen slip when lifted? Will it fall into the holder or strike the rim? The answers depend on geometry, contact and motion. The same instruction can require different actions on a different desk.</p>
 <p>We are studying how robots can test these actions before executing them. SimWorld as Policy constructs an interactive simulation from observations, runs candidate actions in independent copies of that scene, and uses the predicted outcomes to select or revise an action. After execution, a new observation provides the starting point for the next round of trials.</p>
-<p>Our current examples span desk organization, three-layer stacking and pouring, examining different parts of the process from scene construction to execution. Early experiments also expose errors in prediction. In stacking, fixing the lower blocks can make an unstable placement appear successful. Errors like these help us determine which physical properties a reconstruction needs to preserve and what subsequent evaluations should test.</p></div>
+<p>Our current examples span desk organization, three-layer stacking and pouring, examining different parts of the process from scene construction to execution. Early experiments also expose errors in prediction. In stacking, fixing the lower blocks can make an unstable placement appear successful. Errors like these help us determine which physical properties a reconstruction needs to preserve and what subsequent evaluations should test.</p><div class="article-links"><a href="resources/technical-report.pdf">Technical report ↗</a><a href="https://github.com/MXITeam/simulation-world-as-policy">GitHub ↗</a></div></section>
 <section class="reading" id="motivation">
 <h2>Why run simulation during a decision?</h2>
 <p>Consider placing a third block on a tower. A robot can reach the intended position precisely and still push the lower blocks out of place. A placement might also appear successful at release, only for the tower to collapse after the gripper retreats. Evaluating that action requires following its consequences beyond the moment of contact.</p>
@@ -200,10 +196,10 @@
 <p>We next need to measure whether accumulating this experience reduces search time and improves success on unseen tasks. The technical report specifies paired comparisons of direct execution, reflection using available observations, W2 screening, and revision using W2 feedback. Those comparisons remain to be completed. They are needed to distinguish benefits from physical feedback, additional candidates and additional computation.</p>
 <p>Computation is part of this question. Longer trials can reveal delayed slips, and smaller time steps may improve contact checks, but perception, reconstruction and proposal generation also take time. We want to measure these costs alongside task outcomes to establish when a robot should run another trial and when it should act and obtain a new observation.</p>
 </section>
-<div class="reading report-note"><a href="resources/technical-report.pdf">Technical report (November 16 draft)</a><p>The report contains the method, diagnostic experiments and prospective comparison protocols. Its leaderboard table uses an earlier snapshot.</p></div>
+<div class="reading report-note" id="report"><a href="resources/technical-report.pdf">Technical report (November 16 draft)</a><p>The report contains the method, diagnostic experiments and prospective comparison protocols. Its leaderboard table uses an earlier snapshot.</p></div>
 <footer class="reading blog-footer"><span>MXI · Simulation World as Policy</span><a href="#top">Back to top</a></footer>
 </main>
 <script src="app.js?v=60" defer></script>
-<script src="article.js" defer></script>
+<script src="article.js?v=2" defer></script>
 </body>
 </html>
