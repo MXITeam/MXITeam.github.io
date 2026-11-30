@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/styles.c7ca676ddd0a.css">
 <link rel="stylesheet" href="diagram.css">
 <link rel="stylesheet" href="article.css?v=2">
+<link rel="stylesheet" href="grasp-study.css?v=1">
 </head>
 <body class="research-article">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -188,7 +189,55 @@
 <p>We hold robot commands, geometry, materials and solver settings fixed, and change whether lower supports can move. Across 24 paired third-layer tests, the movable-support reference simulation produces five failures. The fixed-support approximation incorrectly accepts four of them. Fixing the lower blocks can make unstable placements appear feasible.</p>
 <p>This supports retaining the support dynamics relevant to an action. However, both the prespecified selector and a center-placement baseline choose successful actions in all 16 menu-repeat comparisons in this batch. The experiment identifies prediction errors; it has not established an improvement in task success from action selection.</p>
 <p>Our airplane grasp comparisons also retain disagreement. The examples below include shared successes, shared failures, and errors in both directions. These failures help us examine which interaction properties the reconstruction preserves and which it misses.</p></section>
-<figure class="wide research-image"><img src="media/pr/grasp-outcomes.png" alt="Matched commands in an approximate source scene and an RGB-D reconstruction. Selected examples retain agreements and prediction errors. These are paired replay diagnostics, not native benchmark outcomes." loading="lazy"><figcaption>Matched commands in an approximate source scene and an RGB-D reconstruction. Selected examples retain agreements and prediction errors. These are paired replay diagnostics, not native benchmark outcomes.</figcaption></figure>
+<figure class="wide grasp-study" id="grasp-outcomes" data-grasp-study>
+<div class="grasp-heading"><div><span class="grasp-kicker">Paired replay diagnostic</span><h3>Comparing grasp outcomes</h3><p>Matched robot commands · source proxy and RGB-D reconstruction</p></div></div>
+<div class="grasp-shell">
+<div class="grasp-tabs" aria-label="Choose a grasp case"><button type="button" id="grasp-tab-agree-success" data-grasp-case="agree-success" aria-controls="grasp-panel-agree-success">Both succeed</button><button type="button" id="grasp-tab-agree-failure" data-grasp-case="agree-failure" aria-controls="grasp-panel-agree-failure">Both fail</button><button type="button" id="grasp-tab-false-success" data-grasp-case="false-success" aria-controls="grasp-panel-false-success">False success</button><button type="button" id="grasp-tab-false-failure" data-grasp-case="false-failure" aria-controls="grasp-panel-false-failure">False failure</button></div>
+<section class="grasp-panel" id="grasp-panel-agree-success" aria-labelledby="grasp-tab-agree-success">
+<div class="grasp-parameters"><span>Selected case</span><dl><div><dt>Offset</dt><dd>0 mm</dd></div><div><dt>Mass</dt><dd>50 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>Source proxy</h4><span>Reference execution</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>Object retained</span></div>
+<svg class="grasp-frame" viewBox="15 104 348 270" role="img" aria-labelledby="grasp-image-agree-success-0"><title id="grasp-image-agree-success-0">Both succeed · Source proxy · Object retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D reconstruction</h4><span>W2 prediction</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>Object retained</span></div>
+<svg class="grasp-frame" viewBox="15 402 348 270" role="img" aria-labelledby="grasp-image-agree-success-1"><title id="grasp-image-agree-success-1">Both succeed · RGB-D reconstruction · Object retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding agreement"><strong>Prediction agrees</strong><p>Both scenes retain the airplane after the grasp.</p></div>
+</section><section class="grasp-panel" id="grasp-panel-agree-failure" aria-labelledby="grasp-tab-agree-failure">
+<div class="grasp-parameters"><span>Selected case</span><dl><div><dt>Offset</dt><dd>−60 mm</dd></div><div><dt>Mass</dt><dd>50 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>Source proxy</h4><span>Reference execution</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>Object not retained</span></div>
+<svg class="grasp-frame" viewBox="419 104 348 270" role="img" aria-labelledby="grasp-image-agree-failure-0"><title id="grasp-image-agree-failure-0">Both fail · Source proxy · Object not retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D reconstruction</h4><span>W2 prediction</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>Object not retained</span></div>
+<svg class="grasp-frame" viewBox="419 402 348 270" role="img" aria-labelledby="grasp-image-agree-failure-1"><title id="grasp-image-agree-failure-1">Both fail · RGB-D reconstruction · Object not retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding agreement"><strong>Prediction agrees</strong><p>Neither scene retains the airplane after the grasp.</p></div>
+</section><section class="grasp-panel" id="grasp-panel-false-success" aria-labelledby="grasp-tab-false-success">
+<div class="grasp-parameters"><span>Selected case</span><dl><div><dt>Offset</dt><dd>−10 mm</dd></div><div><dt>Mass</dt><dd>300 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>Source proxy</h4><span>Reference execution</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>Object not retained</span></div>
+<svg class="grasp-frame" viewBox="824 104 348 270" role="img" aria-labelledby="grasp-image-false-success-0"><title id="grasp-image-false-success-0">False success · Source proxy · Object not retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D reconstruction</h4><span>W2 prediction</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>Object retained</span></div>
+<svg class="grasp-frame" viewBox="824 402 348 270" role="img" aria-labelledby="grasp-image-false-success-1"><title id="grasp-image-false-success-1">False success · RGB-D reconstruction · Object retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding disagreement"><strong>Prediction disagrees</strong><p>The reconstruction retains the airplane; the source proxy does not.</p></div>
+</section><section class="grasp-panel" id="grasp-panel-false-failure" aria-labelledby="grasp-tab-false-failure">
+<div class="grasp-parameters"><span>Selected case</span><dl><div><dt>Offset</dt><dd>−40 mm</dd></div><div><dt>Mass</dt><dd>300 g</dd></div></dl></div>
+<div class="grasp-pair"><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>Source proxy</h4><span>Reference execution</span></div><span class="grasp-outcome retained"><b aria-hidden="true">✓</b>Object retained</span></div>
+<svg class="grasp-frame" viewBox="1228 104 348 270" role="img" aria-labelledby="grasp-image-false-failure-0"><title id="grasp-image-false-failure-0">False failure · Source proxy · Object retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure><figure class="grasp-view">
+<div class="grasp-view-heading"><div><h4>RGB-D reconstruction</h4><span>W2 prediction</span></div><span class="grasp-outcome released"><b aria-hidden="true">×</b>Object not retained</span></div>
+<svg class="grasp-frame" viewBox="1228 402 348 270" role="img" aria-labelledby="grasp-image-false-failure-1"><title id="grasp-image-false-failure-1">False failure · RGB-D reconstruction · Object not retained</title><image href="media/pr/grasp-outcomes.png" width="1600" height="786"/></svg>
+</figure></div>
+<div class="grasp-finding disagreement"><strong>Prediction disagrees</strong><p>The source proxy retains the airplane; the reconstruction does not.</p></div>
+</section>
+<div class="grasp-source"><span>Original experimental frames</span><a href="media/pr/grasp-outcomes.png">View all four cases</a></div>
+</div>
+<figcaption>Matched commands in an approximate source scene and an RGB-D reconstruction. Selected examples retain agreements and prediction errors. These are paired replay diagnostics, not native benchmark outcomes.</figcaption>
+</figure>
 <section class="reading" id="evolution">
 <h2>How can a robot improve through continued interaction?</h2>
 <p>Each execution provides two kinds of information: the state the world has reached and the errors in the preceding prediction. The first informs the next scene update. The second gives us evidence for examining geometry, contact parameters and action choices. For us, continuous evolution starts with retaining these interaction records and allowing them to inform later decisions.</p>
@@ -201,5 +250,6 @@
 </main>
 <script src="app.js?v=60" defer></script>
 <script src="article.js?v=2" defer></script>
+<script src="grasp-study.js?v=1" defer></script>
 </body>
 </html>
