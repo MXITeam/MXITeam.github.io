@@ -13,7 +13,7 @@
       "目前，我们用桌面整理、三层搭塔和倒水等案例，研究从场景构建到执行的不同环节。早期实验也暴露了预测中的问题：在搭塔时，把下方积木固定住，会使一些原本不稳定的放置看起来成功。这样的误差帮助我们确定重建需要保留哪些物理性质，以及后续评测应该检验什么。"
     ],
     "heroTitle": "桌面整理中的场景构建与动作试演",
-    "heroCaption": "演示从相机观测出发，检索并调整物体资产，再比较候选动作。注意场景如何随着任务被构建出来，以及不同动作如何从同一个初始状态开始。视频为 1.5 倍速。",
+    "heroCaption": "演示从相机观测出发，检索并调整物体资产，再比较候选动作。注意场景如何随着任务被构建出来，以及不同动作如何从同一个初始状态开始。视频为 1.5 倍速，配有英文字幕与标注。",
     "motivationTitle": "为什么在决策时运行仿真？",
     "motivation": [
       "考虑在两块积木上放第三块积木。机械臂可以准确地到达目标位置，却在放置过程中推动下方的积木；也可能在松手的一刻看起来成功，随后整座塔才倒下。因此，检验一个放置动作需要看到接触之后的结果，包括夹爪离开后物体是否仍然稳定。",
@@ -90,7 +90,7 @@
       "Our current examples span desk organization, three-layer stacking and pouring, examining different parts of the process from scene construction to execution. Early experiments also expose errors in prediction. In stacking, fixing the lower blocks can make an unstable placement appear successful. Errors like these help us determine which physical properties a reconstruction needs to preserve and what subsequent evaluations should test."
     ],
     "heroTitle": "Building a scene and testing actions for desk organization",
-    "heroCaption": "The demonstration starts from camera observations, retrieves and adjusts object assets, and compares candidate actions. Watch how the scene is assembled for the task and how alternatives begin from the same initial state. Playback is 1.5×; annotations are in Chinese.",
+    "heroCaption": "The demonstration starts from camera observations, retrieves and adjusts object assets, and compares candidate actions. Watch how the scene is assembled for the task and how alternatives begin from the same initial state. Playback is 1.5×, with English subtitles and annotations.",
     "motivationTitle": "Why run simulation during a decision?",
     "motivation": [
       "Consider placing a third block on a tower. A robot can reach the intended position precisely and still push the lower blocks out of place. A placement might also appear successful at release, only for the tower to collapse after the gripper retreats. Evaluating that action requires following its consequences beyond the moment of contact.",
