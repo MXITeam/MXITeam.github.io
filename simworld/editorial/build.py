@@ -57,7 +57,7 @@ for lang,c in CONTENT.items():
 <div class="edition"><span>MXI Research</span><span>{'2026 年 11 月' if zh else 'November 2026'}</span></div>
 <div class="hero-title-row"><h1><span class="project-name"><b>MXI</b>-SimWorld:</span> Simulation World as Policy</h1></div>
 </div>''',
- '<section id="showreel" aria-label="'+('演示' if zh else 'In action')+'">'+video('media/pr/desktop-rehearsal.mp4','media/pr/desktop-rehearsal.jpg',c['heroTitle'],c['heroCaption'])+'</section>',
+ '<section id="showreel" aria-label="'+('演示' if zh else 'In action')+'">'+video('media/pr/desktop-rehearsal.mp4?v=en-20261130','media/pr/desktop-rehearsal.jpg?v=en-20261130',c['heroTitle'],c['heroCaption'])+'</section>',
  '<section class="reading introduction" id="overview">'+paras(c['intro'])+f'<div class="article-links"><a href="{prefix}resources/technical-report.pdf">{"技术报告" if zh else "Technical report"} ↗</a><a href="https://github.com/MXITeam/simulation-world-as-policy">GitHub ↗</a></div></section>',
  section('motivation',c['motivationTitle'],c['motivation']),
  section('method',c['methodTitle'],c['method']),'<div class="method-figure">'+diagram+'</div>',
