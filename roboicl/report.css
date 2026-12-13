@@ -78,8 +78,8 @@
 .observation-study button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Shared-task comparison: common zero-based axes and direct value labels. */
-.prose .shared-score-chart{--score-old:#8b9fae;--score-mxi:#90cfbb;margin:30px 0 45px;padding:30px 0 20px;border-block:1px solid var(--line);color:var(--text)}
-html[data-theme="light"] .shared-score-chart{--score-old:#7a8c99;--score-mxi:#277c68}
+.prose .shared-score-chart{--score-old:#8b9fae;--score-mxi:var(--accent);margin:30px 0 45px;padding:30px 0 20px;border-block:1px solid var(--line);color:var(--text)}
+html[data-theme="light"] .shared-score-chart{--score-old:#7a8c99;--score-mxi:var(--accent)}
 .shared-score-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px}
 .prose .shared-score-heading h3{font:450 clamp(25px,2.3vw,36px)/1.2 var(--article-serif);margin:0 0 10px;letter-spacing:-.025em}
 .prose .shared-score-heading p{font:400 15px/1.4 var(--article-sans);margin:0;color:var(--muted)}
@@ -194,6 +194,19 @@ html[data-theme="light"] .contents a.active{color:#17466a;background:#edf4f8;bor
 .detail-content{padding-top:22px}
 .prose .detail-content>p{font-family:var(--article-serif);font-size:19px!important;line-height:1.65!important;margin:0 0 24px;color:var(--text)}
 .prose .detail-content>p.small{font-family:var(--article-sans);font-size:15px!important;line-height:1.55!important;color:var(--muted);margin-top:20px}
+.benchmark-method{margin:0 0 30px}
+.benchmark-method>summary{cursor:pointer;color:var(--accent);font:550 17px/1.45 var(--article-sans)}
+.prose .benchmark-method>p{font:400 17px/1.6 var(--article-sans);margin:16px 0}
+.benchmark-method tfoot{font-weight:650;color:var(--text)}
+.table-scroll .change-table :is(td,th):not(:first-child){text-align:right;white-space:nowrap}
+.change-table :is(th,td)>span{display:block;margin-top:4px;color:var(--muted);font:400 15px/1.4 var(--article-sans);font-variant-numeric:tabular-nums}
+.change-table tbody :is(td,th){vertical-align:middle}
+.change-table tbody td:last-child{color:var(--text);font-weight:600}
+@media(max-width:760px){
+ .table-scroll table.change-table:not(.benchmark-table){min-width:590px;font-size:16px}
+ .table-scroll table.change-table:not(.benchmark-table) :is(td,th){padding:12px 9px}
+ .change-table :is(th,td)>span{font-size:13px}
+}
 .paired-scenes{margin-top:22px}.paired-scenes summary{cursor:pointer;font:500 16px/1.5 var(--article-sans)}
 .reference-group{margin-top:32px}
 .prose .reference-group h3{font:600 21px/1.35 var(--article-sans);letter-spacing:0;color:var(--text);margin:0 0 18px}

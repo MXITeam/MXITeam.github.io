@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:01.700 --> 00:00:04.358
-Meet MXI RoboICL.
+Meet MXI-RoboICL.
 
 00:00:04.638 --> 00:00:08.137
 Our team builds on learning through context, with geometry
@@ -72,7 +72,7 @@ Now match the same vase opening in two calibrated camera views.
 Each observation defines a ray.
 
 00:01:19.952 --> 00:01:23.840
-Together, they constrain a three dimensional position, without
+Together, they constrain a three-dimensional position without
 
 00:01:23.840 --> 00:01:24.735
 a depth map.
@@ -124,10 +124,10 @@ The overlay clears, and the recorded arm completes the task.
 
 00:02:11.110 --> 00:02:19.460
 On 22 tasks shared with the original report,
-the category-balanced score rose from 50.88 to 80.66.
+the category-balanced score rose from 50.88 to 80.58.
 
 00:02:43.938 --> 00:02:47.058
-MXI RoboICL.
+MXI-RoboICL.
 
 00:02:47.351 --> 00:02:49.233
 An MXI team upgrade.
