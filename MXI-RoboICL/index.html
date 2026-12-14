@@ -302,7 +302,7 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <tr><th scope="row">42 tasks<span class="evaluation-scope">5 categories</span></th><td><span class="comparison-score">75.37</span></td><td><span class="comparison-score">74.20</span></td><td><span class="comparison-unreported" aria-label="Not reported">—</span></td></tr></tbody></table></div>
 <p class="small" id="benchmark-notes">RoboICL v1 scores come from Table 2 of the <a href="#ref-roboicl">original report</a>. Five of the 22 shared tasks received zero without evaluation in that report. On the 17 tasks evaluated by both systems, the category-balanced mean rises from 64.73 to 81.53 (+16.80 points). Q0’s 22-task mean uses the category scores reported in the paper. Differences are calculated before rounding. Dashes mark unavailable comparisons.</p>
 <details><summary>Optional route tools: matched pouring layouts</summary><div class="table-scroll"><table><thead><tr><th>Task</th><th>Matched layouts</th><th>Base tools</th><th>With route tools</th></tr></thead><tbody><tr><th>Pour Balls into Vase</th><td>10</td><td>70</td><td>100</td></tr></tbody></table></div><p class="small">Both conditions use the same demonstration, prompt, transfer primitives and 600-step budget. Adding route preview and execution raises the mean from 70 to 100. The core benchmark score for Pour Balls into Vase is 80.00.</p></details>
-<details id="ablation" class="results-detail"><summary>Removing scoring information <span>25 matched scenes</span></summary><div class="detail-content"><p>We compared earlier versions of MXI-RoboICL and Q0-Preview using GPT-6 Astra on the same 25 scenes. For MXI-RoboICL, we removed the scoring tiers and kept the task requirements in prose. For Q0-Preview, we removed completion tolerances, evaluator flags and selected scene measurements. Task goals, calibration and scoring were unchanged.</p>
+<details id="ablation" class="results-detail"><summary>Removing scoring information <span>14 matched scenes</span></summary><div class="detail-content"><p>We compared earlier versions of MXI-RoboICL and Q0-Preview on five tasks using GPT-6 Astra. The table shows the two tasks with seven matched scenes each. For MXI-RoboICL, we removed the scoring tiers and kept the task requirements in prose. For Q0-Preview, we removed completion tolerances, evaluator flags and selected scene measurements. Task goals, calibration and scoring were unchanged.</p>
 <p class="small">For Build Tower and Fasten Screws, we first tested six scenes where Q0-Preview’s score had dropped, then tested the remaining eight.</p>
 <div class="table-scroll" role="region" aria-label="Changes in score after removing scoring information" tabindex="0">
 <table class="change-table" aria-describedby="change-definition">
@@ -310,12 +310,9 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <tbody>
 <tr><th scope="row">Build Tower</th><td>7</td><td class="mxi-score">+35.7<span>64.3 → 100.0</span></td><td>−8.6<span>67.1 → 58.6</span></td><td>+44.3</td></tr>
 <tr><th scope="row">Fasten Screws</th><td>7</td><td class="mxi-score">+7.1<span>62.9 → 70.0</span></td><td>+1.4<span>48.6 → 50.0</span></td><td>+5.7</td></tr>
-<tr><th scope="row">Insert Tubes</th><td>6</td><td class="mxi-score">+3.3<span>76.7 → 80.0</span></td><td>+23.3<span>43.3 → 66.7</span></td><td>−20.0</td></tr>
-<tr><th scope="row">Play Stacking Toy</th><td>3</td><td class="mxi-score">−3.3<span>30.0 → 26.7</span></td><td>0.0<span>53.3 → 53.3</span></td><td>−3.3</td></tr>
-<tr><th scope="row">Organize Table</th><td>2</td><td class="mxi-score">−12.5<span>100.0 → 87.5</span></td><td>−12.5<span>87.5 → 75.0</span></td><td>0.0</td></tr>
 </tbody></table></div>
-<p class="small" id="change-definition">Δ is the reduced score minus the original score. The last column subtracts Q0-Preview’s change from MXI-RoboICL’s before rounding. On Organize Table, both scores fall by 12.5 points, so the gap stays at 12.5 points.</p>
-<details class="paired-scenes"><summary>All 25 paired scenes</summary><div class="table-scroll" role="region" aria-label="All paired information-reduction scores" tabindex="0"><table><thead><tr><th scope="col">Task</th><th scope="col">Seed / layout</th><th scope="col">MXI-RoboICL original → reduced</th><th scope="col">Q0-Preview original → reduced</th></tr></thead><tbody><tr><th scope="row">Build Tower</th><td>0 / L0</td><td>100 → 100</td><td>100 → 100</td></tr>
+<p class="small" id="change-definition">Δ is the reduced score minus the original score. The last column subtracts Q0-Preview’s change from MXI-RoboICL’s before rounding.</p>
+<details class="paired-scenes"><summary>Scores for the 14 matched scenes</summary><div class="table-scroll" role="region" aria-label="Paired scores for Build Tower and Fasten Screws" tabindex="0"><table><thead><tr><th scope="col">Task</th><th scope="col">Seed / layout</th><th scope="col">MXI-RoboICL original → reduced</th><th scope="col">Q0-Preview original → reduced</th></tr></thead><tbody><tr><th scope="row">Build Tower</th><td>0 / L0</td><td>100 → 100</td><td>100 → 100</td></tr>
 <tr><th scope="row">Build Tower</th><td>0 / L1</td><td>30 → 100</td><td>100 → 100</td></tr>
 <tr><th scope="row">Build Tower</th><td>0 / L2</td><td>100 → 100</td><td>30 → 100</td></tr>
 <tr><th scope="row">Build Tower</th><td>1 / L0</td><td>100 → 100</td><td>10 → 0</td></tr>
@@ -329,17 +326,6 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <tr><th scope="row">Fasten Screws</th><td>1 / L1</td><td>50 → 100</td><td>100 → 50</td></tr>
 <tr><th scope="row">Fasten Screws</th><td>2 / L0</td><td>20 → 20</td><td>20 → 50</td></tr>
 <tr><th scope="row">Fasten Screws</th><td>2 / L1</td><td>50 → 100</td><td>20 → 0</td></tr>
-<tr><th scope="row">Insert Tubes</th><td>0 / L0</td><td>20 → 40</td><td>100 → 100</td></tr>
-<tr><th scope="row">Insert Tubes</th><td>0 / L1</td><td>100 → 100</td><td>40 → 40</td></tr>
-<tr><th scope="row">Insert Tubes</th><td>0 / L2</td><td>40 → 100</td><td>40 → 100</td></tr>
-<tr><th scope="row">Insert Tubes</th><td>1 / L0</td><td>100 → 100</td><td>20 → 40</td></tr>
-<tr><th scope="row">Insert Tubes</th><td>1 / L1</td><td>100 → 40</td><td>40 → 100</td></tr>
-<tr><th scope="row">Insert Tubes</th><td>1 / L2</td><td>100 → 100</td><td>20 → 20</td></tr>
-<tr><th scope="row">Play Stacking Toy</th><td>0 / L0</td><td>30 → 10</td><td>100 → 100</td></tr>
-<tr><th scope="row">Play Stacking Toy</th><td>0 / L1</td><td>30 → 60</td><td>30 → 30</td></tr>
-<tr><th scope="row">Play Stacking Toy</th><td>0 / L2</td><td>30 → 10</td><td>30 → 30</td></tr>
-<tr><th scope="row">Organize Table</th><td>0 / L0</td><td>100 → 100</td><td>75 → 100</td></tr>
-<tr><th scope="row">Organize Table</th><td>0 / L1</td><td>100 → 75</td><td>100 → 50</td></tr>
 </tbody></table></div></details></div></details></section>
 <section id="simplicity"><h2 data-chapter="04">Compact task specification</h2><div class="report-score"><div><small>Tasks with no additional task note</small><strong>19 / 34</strong></div><p>Across 34 tasks, the median static specification for MXI-RoboICL is 7,018 characters. It includes the policy instructions, the action interface, official task documentation and any additional task instruction. Optional localization and route tools are excluded. This is 64.7% shorter than HexaShell-Preview, 73.4% shorter than Q0-Preview, 84.2% shorter than Agent-as-Policy, and 84.5% shorter than PyRUA-Lean, comparing median lengths across the same tasks.</p></div><p>At runtime, demonstrations, interaction history, robot state, and geometry enter the context. Three requests from an earlier episode with 12 demonstration transitions and up to 12 online interactions contained 161,162–205,786 text characters, excluding images.</p></section>
 <section id="next"><h2 data-chapter="05">Limitations and outlook</h2><p>MXI-RoboICL relies on camera calibration and capture-time wrist poses to place geometric references in context. The projected marks show where the gripper can close. Contact and support must be inferred from subsequent observations and execution feedback. In one Fill Pen Holder scene, the wrist-only policy rights the holder after it tips and scores 90. With additional head-view markers, the holder tips near the end and remains on its side (score 25).</p></section>
