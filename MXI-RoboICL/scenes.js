@@ -139,8 +139,8 @@ class GraspIllustration extends Illustration {
   this.rig.left.cameraPose(this.wristCamera);
   this.frameDelta=this.paused?0:delta;this.seeked=this.previousTime===undefined||p.t<this.previousTime||p.t-this.previousTime>.15;this.previousTime=p.t;
   const i=p.t<6.8?0:p.t<8?1:p.t<12?2:p.t<22?3:p.t<26?4:5;
-  const titles=['Search with a visible reference','The target crosses the reticle','Move past it. The cue disappears.','Reduce the visible offset','Hold alignment before closing',p.t<28?'Close around the centered pin':p.t<34?'Lift and verify retention':'Place and reset'];
-  const descriptions=['The wrist image moves with the hand; the grasp-center mark stays attached to the gripper.','A brief green pulse makes the moment of alignment visible.','The target moves away from the crosshair. Correct the hand position.','Follow the shrinking line back toward the target; this view is enlarged.','Approach along the viewing ray while keeping the target on the crosshair.',p.t<28?'Close only after the alignment has settled.':p.t<34?'The pin rises with the hand: the outcome is now visible.':'Set the pin down, open the fingers, and begin the next search.'];
+  const titles=['Locating the pin','The pin crosses the reticle','The gripper overshoots','Correcting the offset','Aligning before the grasp',p.t<28?'Closing the gripper':p.t<34?'Lifting the pin':'Setting the pin down'];
+  const descriptions=['The cross marks the grasp center as the wrist camera moves.','The cross flashes green as it passes over the pin.','The pin and the cross move apart again.','The enlarged view shows the gap closing.','The pin stays centered as the gripper approaches.',p.t<28?'The fingers close around the pin.':p.t<34?'The pin rises with the gripper.':'The gripper opens and moves away from the pin.'];
   this.story(i,titles[i],descriptions[i]);
   this.figure.querySelector('.precision-metrics').classList.remove('unguided');
   this.wrist.classList.remove('guide-off');
@@ -192,7 +192,7 @@ class GraspIllustration extends Illustration {
   const status=held?'Pin lifted · retention visible':closing?'Aligned · closing':aligned&&this.alignedHold>=.5&&this.pose.t>=22?'Aligned — ready to close':aligned?'Target aligned · hold position':this.pose.t>=8&&this.pose.t<12?'Alignment lost · correct the hand':'Align the target with the crosshair';
   this.figure.querySelector('[data-comparison]').textContent=status;
   this.figure.querySelector('[data-comparison]').classList.toggle('guided',aligned);
-  this.figure.querySelector('[data-grasp-outcome]').textContent=held?'The pin moves with the gripper.':aligned?'Green indicates alignment, not grasp success.':'Shorten the line to reduce the alignment error.';
+  this.figure.querySelector('[data-grasp-outcome]').textContent=held?'The pin moves with the gripper.':aligned?'The grasp center is aligned with the pin.':'The line shows the offset from the pin.';
   this.readout.textContent=aligned?'Aligned · '+Math.round(error)+' px image offset':'Image offset · '+Math.round(error)+' px';
 
  }
@@ -270,9 +270,9 @@ class TriIllustration extends Illustration {
   // Each wrist camera appears with its whole arm; the head stays on its gantry.
   this.rig.left.root.visible=true;this.rig.right.root.visible=true;
   this.world.visible=true;this.ground.visible=true;
-  this.story(index,t>=28?'Return the object':['One pixel. Several possible depths.','Two views recover depth','A third view tightens the estimate','Reach to the 3D position','Close at the right place'][index],t>=28?'The arm places the object down and opens the gripper.':['The amber hypotheses project onto the same head-camera pixel.','Pixel uncertainty becomes a spread of possible 3D estimates.','A complementary view reduces the spread in this simulated example.','The full ARX arm approaches the estimated 3D location.','The fingers close around the target and the arm lifts it.'][index]);
+  this.story(index,t>=28?'Setting the object down':['Depth along one ray','Estimating depth from two views','Adding a third view','Reaching for the object','Grasping and lifting'][index],t>=28?'The arm lowers the object and opens the gripper.':['All the amber points fall on the same pixel in the head camera.','Small shifts in the selected pixels spread the estimates out in 3D.','In this example, the third view narrows the spread.','The arm moves toward the estimated position.','The fingers close around the object and lift it.'][index]);
   this.figure.querySelector('[data-geometry]').textContent=['Depth unresolved','Two-view estimate','Three-view agreement','3D target position','Object retained'][index];
-  this.figure.querySelector('[data-geometry-detail]').textContent=['One image point fixes direction, not distance.','Combine calibrated rays to estimate depth.','A useful third view reduces the simulated scatter.','Use the recovered position to approach the object.','The object now moves with the gripper.'][index];
+  this.figure.querySelector('[data-geometry-detail]').textContent=['Every point on this ray projects to the same pixel.','The second ray constrains depth.','The estimates cluster more tightly.','The gripper approaches the target.','The object now moves with the gripper.'][index];
   const disturbed=this.outlier&&index>=2&&index<=3;
   const rayTargets=this.positions.map((_,i)=>this.target.clone().add(i===2&&disturbed?V(.6,.1,0):V()));
   const provisional=V(...triangulateRays(this.positions.slice(0,2).map(v=>v.toArray()),this.positions.slice(0,2).map(v=>this.target.clone().sub(v).toArray())));
@@ -303,7 +303,7 @@ class TriIllustration extends Illustration {
   this.spreadEnvelope.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(axisX,axisY,axisZ));
   this.spreadEnvelope.scale.set(sd(axisX)*40,sd(axisY)*40,sd(axisZ)*40);this.spreadEnvelope.material.color.copy(this.spreadCloud.material.color);
   this.figure.querySelector('[data-spread]').textContent=index===0?'One view · depth unconstrained':t<14?'Simulated 3D spread: '+(spread.rms/motion.scale*1000).toFixed(1)+' mm · cloud ×20':'RGB + calibration → metric position';
-  if(rejected){this.story(index,'Reject the mismatched view','The third ray fails the reprojection check. Keep the valid pair.');this.figure.querySelector('[data-geometry]').textContent='Mismatched view excluded';this.figure.querySelector('[data-geometry-detail]').textContent='Keep the two-view estimate. More views help only when they match.';}
+  if(rejected){this.story(index,'A mismatched view','The estimate projects too far from the selected pixel in the third image.');this.figure.querySelector('[data-geometry]').textContent='Mismatched view excluded';this.figure.querySelector('[data-geometry-detail]').textContent='The estimate uses the first two views.';}
   this.marker.visible=index>0;this.marker.position.copy(index>0?this.estimate:this.target);this.marker.rotation.y=t*.4;
   const z=(index>0?this.estimate:this.target).clone().sub(this.headCamera.position).dot(this.headCamera.getWorldDirection(V()))/motion.scale;
   this.figure.querySelector('[data-depth-label]').textContent=index===0?'Example depths on the same ray':'Recovered head-camera depth Z';
@@ -430,8 +430,8 @@ class PlanningIllustration extends Illustration {
   const maxError=Math.max(...this.nodes.slice(0,Math.max(1,checked)).map(n=>n.errorMm));
   this.figure.querySelector('[data-ik-error]').textContent=phase<2?'—':maxError<.01?'< 0.01 mm':maxError.toFixed(2)+' mm';
   this.figure.querySelector('[data-executed]').textContent=phase<4?'Waiting':t>=38?'Complete':Math.min(100,Math.round((t-21)/17*100))+'%';
-  const titles=['Place the cup on the coaster','Turn a route into nearby poses','Find a joint solution for each point','Keep the configuration continuous','Lower the cup onto its support',t<33?'Release only after placement':t<38?'Open fingers. Retract the hand.':'Placed, released, and clear'];
-  const desc=['Move the held cup to the outlined coaster and leave it standing there.','Lift, translate, and lower, with samples no more than 20 mm apart.','The translucent arm previews each pose while the solid arm waits.','Check joint limits and changes between neighboring IK solutions.','The cup base reaches the coaster before the fingers open.','The cup remains on the coaster as the open hand moves away.'];
+  const titles=['Choosing the coaster','Sampling the path','Solving for joint angles','Checking joint motion','Lowering the cup',t<33?'Releasing the cup':t<38?'Retracting the gripper':'Cup on the coaster'];
+  const desc=['The outline marks the target for the base of the cup.','Consecutive samples along the path are at most 20 mm apart.','The translucent arm previews each pose while the solid arm waits.','The preview checks joint limits and changes between consecutive poses.','The cup touches the coaster before the fingers open.','The cup stays on the coaster as the gripper moves away.'];
   if(this.failed&&this.time>=13){
    this.time=13;if(!this.paused){this.paused=true;this.sync();}
   }
@@ -441,7 +441,7 @@ class PlanningIllustration extends Illustration {
   this.wasFailed=this.failed;
   this.figure.querySelector('[data-failed]').textContent=this.failed?'Use reachable route':'Preview unreachable target';
   if(this.failed){
-   this.story(2,'Target outside arm reach','The red point lies beyond the fully extended arm. The preview stops at a feasible sample; the solid arm holds its starting pose.');
+   this.story(2,'Target out of reach','The arm cannot reach the red point. The preview stops and the robot stays in its starting pose.');
    this.checks[0].querySelector('b').textContent='Outside reach';this.checks[0].classList.remove('passed','checking');
    this.figure.querySelector('[data-route-status]').textContent='Route rejected';
    this.figure.querySelector('[data-executed]').textContent='No motion sent';
