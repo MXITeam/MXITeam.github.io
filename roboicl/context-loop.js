@@ -19,7 +19,7 @@ if(root){
   if(!entries.some(entry=>entry.isIntersecting))return;
   warmup.disconnect();prepareResources().catch(reportError);
  });
- warmup.observe(document.querySelector('#background'));
+ warmup.observe(document.querySelector('#background .overview-lead'));
  const loader=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)return;loader.disconnect();boot(root).catch(reportError);
  },{rootMargin:'300px 0px'});loader.observe(root);
