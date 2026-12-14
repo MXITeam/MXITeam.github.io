@@ -22,25 +22,24 @@
 
 .observation-study .wrist-source{margin:0 0 1rem;color:var(--muted);font:500 14px/1.5 var(--article-sans)}
 
-/* The two comparison columns share one numerical and typographic scale. */
-.benchmark-table{table-layout:fixed;font-size:20px}
-.benchmark-table th,.benchmark-table td{padding:28px 22px;vertical-align:middle}
-.benchmark-table thead th{font-size:18px;font-weight:600;padding-block:18px}
+/* Benchmark comparison */
+.benchmark-table{table-layout:fixed;font-size:24px}
+.benchmark-table th,.benchmark-table td{padding:18px 22px;vertical-align:middle}
+.benchmark-table thead th{font-size:18px;font-weight:600;padding-block:14px}
 .benchmark-table th:first-child{width:28%}
 .benchmark-table th:nth-child(2){width:22%}
 .benchmark-table th:nth-child(3),.benchmark-table th:last-child{width:25%}
 .benchmark-table tbody th{font-size:21px;line-height:1.35}
-.benchmark-table .evaluation-scope{display:block;font-size:16px;line-height:1.4;font-weight:400;color:var(--muted);margin-top:7px}
-.benchmark-table .comparison-score{display:block;font-size:42px;line-height:1.15;letter-spacing:-.025em;font-weight:500;color:var(--text)}
+.benchmark-table .evaluation-scope{display:block;font-size:16px;line-height:1.4;font-weight:400;color:var(--muted);margin-top:4px}
+.benchmark-table .comparison-score{display:block;line-height:1.25;font-weight:500;color:var(--text)}
 .benchmark-table td:nth-child(2) .comparison-score{font-weight:650;color:var(--accent)}
 .table-scroll .benchmark-table :is(th,td):nth-child(2){background:color-mix(in srgb,var(--accent) 9%,var(--paper))}
-.benchmark-table .comparison-unreported{font-size:28px;color:var(--muted)}
+.benchmark-table .comparison-unreported{color:var(--muted)}
 .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 @media(max-width:760px){
- .benchmark-table{min-width:720px}
- .benchmark-table th,.benchmark-table td{padding:20px 14px}
+ .benchmark-table{min-width:600px;font-size:20px}
+ .benchmark-table th,.benchmark-table td{padding:14px 12px}
  .benchmark-table tbody th,.benchmark-table thead th{font-size:17px}
- .benchmark-table .comparison-score{font-size:34px}
  .benchmark-table .evaluation-scope{font-size:14px}
 }
 
