@@ -1,6 +1,5 @@
 const image = document.querySelector('#current-wrist');
 const frameButtons = [...document.querySelectorAll('[data-frame]')];
-const caption = document.querySelector('#wrist-caption');
 const poses = document.querySelector('#wrist-poses');
 let current = 'approach';
 let frames;
@@ -17,9 +16,9 @@ function showPoses() {
 const study = document.querySelector('.observation-study');
 const cueButtons = [...study.querySelectorAll('button[data-wrist-cue]')];
 const cueCopy = {
-  center: ['Projected grasp center', 'The red cross marks the nominal grasp center in each view.'],
-  pads: ['Inner finger-pad edges', 'The cyan lines trace the inner edges of the pads. They move closer together as the gripper closes.'],
-  target: ['Pen outline', 'Compare the outline of the purple pen with the opening between the pads.']
+  center: 'The red cross marks the nominal grasp center.',
+  pads: 'The cyan lines move closer together as the gripper closes.',
+  target: 'Compare the target’s position with the opening between the pads.'
 };
 function showAnnotations() {
   if (!frames) return;
@@ -37,16 +36,13 @@ cueButtons.forEach(button=>button.addEventListener('click',()=>{
   const cue=button.dataset.wristCue;
   study.dataset.wristCue=cue;
   cueButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  study.querySelectorAll('.wrist-feature-label').forEach(label=>label.textContent=cueCopy[cue][0]);
-  study.querySelector('[data-wrist-cue-note]').textContent=cueCopy[cue][1];
+  study.querySelector('[data-wrist-cue-note]').textContent=cueCopy[cue];
 }));
 frameButtons.forEach(button => button.addEventListener('click', () => {
   current = button.dataset.frame;
   const held = current === 'hold';
   image.src = '../assets/observations/' + current + '.webp';
-  image.alt = held ? 'Purple pen between the left finger pads at step 266' : 'Purple pen to the right of the left grasp center at step 87';
-  document.querySelector('#live-camera').textContent = 'Left wrist · step ' + (held ? 266 : 87);
-  caption.textContent = held ? 'By step 266, the robot holds the pen between the pads of its left gripper.' : 'At step 87, the pen lies to the right of the cross in the robot’s left wrist view.';
+  image.alt = held ? 'Purple pen between the left finger pads' : 'Purple pen to the right of the red cross in the left wrist image';
   frameButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   showPoses();showAnnotations();
 }));
