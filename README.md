@@ -6,12 +6,12 @@ Mathematics x Intelligence.
 
 ## MXI-RoboICL
 
-The article at `roboicl/index.html` is a static HTML, CSS, and browser-JavaScript
-page. The homepage's **MXI RoboICL** project links to `./roboicl/`.
+The article at `MXI-RoboICL/index.html` is a static HTML, CSS, and browser-JavaScript
+page. The homepage's **MXI-RoboICL** project links to `./MXI-RoboICL/`.
 
 The existing GitHub Pages configuration publishes `main` from the repository
 root. After merging and the normal Pages deployment, the article is available at
-<https://mxiteam.github.io/roboicl/>. No separate application server, build step,
+<https://mxiteam.github.io/MXI-RoboICL/>. No separate application server, build step,
 package installation, or deployment service is needed.
 
 The article's images, fonts, Three.js modules, robot meshes, motion data, English
