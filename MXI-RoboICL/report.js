@@ -1,6 +1,5 @@
 const image = document.querySelector('#current-wrist');
 const frameButtons = [...document.querySelectorAll('[data-frame]')];
-const caption = document.querySelector('#wrist-caption');
 const poses = document.querySelector('#wrist-poses');
 let current = 'approach';
 let frames;
@@ -17,9 +16,9 @@ function showPoses() {
 const study = document.querySelector('.observation-study');
 const cueButtons = [...study.querySelectorAll('button[data-wrist-cue]')];
 const cueCopy = {
-  center: ['Projected grasp center', 'The red cross gives both grasps the same nominal reference. Compare the pen’s position relative to it.'],
-  pads: ['Inner finger-pad edges', 'The cyan guides show the inner pad edges. Their spacing changes with gripper opening; the live views use measured finger joints.'],
-  target: ['Purple pen · reader outline', 'The outline identifies the purple pen in each recorded view. Its position changes relative to the robot’s grasp references.']
+  center: 'The red cross marks the nominal grasp center.',
+  pads: 'The cyan lines move closer together as the gripper closes.',
+  target: 'Compare the target’s position with the opening between the pads.'
 };
 function showAnnotations() {
   if (!frames) return;
@@ -37,16 +36,13 @@ cueButtons.forEach(button=>button.addEventListener('click',()=>{
   const cue=button.dataset.wristCue;
   study.dataset.wristCue=cue;
   cueButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  study.querySelectorAll('.wrist-feature-label').forEach(label=>label.textContent=cueCopy[cue][0]);
-  study.querySelector('[data-wrist-cue-note]').textContent=cueCopy[cue][1];
+  study.querySelector('[data-wrist-cue-note]').textContent=cueCopy[cue];
 }));
 frameButtons.forEach(button => button.addEventListener('click', () => {
   current = button.dataset.frame;
   const held = current === 'hold';
   image.src = '../assets/observations/' + current + '.webp';
-  image.alt = held ? 'Purple pen between the left finger pads at step 266' : 'Purple pen to the right of the left grasp center at step 87';
-  document.querySelector('#live-camera').textContent = 'Left wrist · step ' + (held ? 266 : 87);
-  caption.textContent = held ? 'At step 266, the pen is between the left finger pads. The projected grasp center provides the same reference for comparing this view with the expert’s right-hand grasp.' : 'The expert’s right hand holds the pen. At step 87 in the current episode, the pen lies to the right of the left hand’s projected grasp center.';
+  image.alt = held ? 'Purple pen between the left finger pads' : 'Purple pen to the right of the red cross in the left wrist image';
   frameButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   showPoses();showAnnotations();
 }));
