@@ -24,7 +24,7 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <link rel="stylesheet" href="scenes.css?v=21">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="editorial.css?v=2"><link rel="stylesheet" href="mxi.css?v=11">
-<link rel="stylesheet" href="context-loop.css?v=5550019f09"><link rel="stylesheet" href="report.css?v=c5b00fba5e"><script type="module" src="report.js?v=6"></script>
+<link rel="stylesheet" href="context-loop.css?v=5550019f09"><link rel="stylesheet" href="report.css?v=f0b3499930"><script type="module" src="report.js?v=6"></script>
 <link rel="preload" href="../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="context-loop.js?v=20"></script>
 <script src="opening.js?v=9" defer></script>
@@ -304,17 +304,21 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <tr><th scope="row">42 tasks<span class="evaluation-scope">5 categories</span></th><td><span class="comparison-score">75.37</span></td><td><span class="comparison-score">74.20</span></td><td><span class="comparison-unreported" aria-label="Not reported">—</span></td></tr></tbody></table></div>
 <p class="small" id="benchmark-notes">The <a href="#ref-roboicl">RoboICL report</a> assigns zero to five unevaluated tasks. On the 17 tasks both systems evaluated, MXI-RoboICL leads by 16.80 points (81.53 vs. 64.73). All differences use unrounded means. Dashes indicate unavailable scores.</p>
 <details><summary>Pouring with and without route tools</summary><div class="table-scroll"><table><thead><tr><th>Task</th><th>Matched layouts</th><th>Base tools</th><th>With route tools</th></tr></thead><tbody><tr><th>Pour Balls into Vase</th><td>10</td><td>70</td><td>100</td></tr></tbody></table></div><p class="small">Both conditions used the same demonstration, prompt, transfer actions, and 600-step budget. With route preview and execution, scores rose from 0 to 100 on three layouts and stayed at 100 on the other seven. The separate core benchmark score for this task is 80.00.</p></details>
-<details id="ablation" class="results-detail"><summary>Removing scoring information <span>14 matched scenes</span></summary><div class="detail-content"><p>The five-task study used earlier versions of both systems with GPT-6 Astra. We show the two tasks with seven matched scenes each. For MXI-RoboICL, we removed the scoring tiers and kept the task requirements in prose. For Q0-Preview, we removed completion tolerances, evaluator flags, and selected scene measurements. Task goals, robot calibration, and scoring rules stayed fixed.</p>
-<p class="small">We first selected six scenes where Q0-Preview’s score had dropped. We then tested the remaining eight scenes across the two tasks.</p>
-<div class="table-scroll" role="region" aria-label="Changes in score after removing scoring information" tabindex="0">
-<table class="change-table" aria-describedby="change-definition">
-<thead><tr><th scope="col">Task</th><th scope="col">Scenes</th><th scope="col" class="mxi-score">MXI-RoboICL<span>Original → reduced</span></th><th scope="col">Q0-Preview<span>Original → reduced</span></th><th scope="col">ΔMXI − ΔQ0<span>Points</span></th></tr></thead>
+<details id="ablation" class="results-detail"><summary>Sensitivity to task information <span>25 matched scenes</span></summary><div class="detail-content">
+<p>We tested earlier versions of both agents with GPT-6 Astra on the same 25 scenes. For MXI-RoboICL, we replaced the scoring tables with a description of the task requirements. For Q0-Preview, we removed completion tolerances, checks on whether the arms had returned to their home poses, and preset measurements such as table height.</p>
+<div class="table-scroll" role="region" aria-label="Mean scores with original and reduced inputs" tabindex="0">
+<table class="change-table">
+<thead><tr><th scope="col">Task</th><th scope="col" class="mxi-score">MXI-RoboICL<span>Original → reduced</span></th><th scope="col">Q0-Preview<span>Original → reduced</span></th></tr></thead>
 <tbody>
-<tr><th scope="row">Build Tower</th><td>7</td><td class="mxi-score">+35.7<span>64.3 → 100.0</span></td><td>−8.6<span>67.1 → 58.6</span></td><td>+44.3</td></tr>
-<tr><th scope="row">Fasten Screws</th><td>7</td><td class="mxi-score">+7.1<span>62.9 → 70.0</span></td><td>+1.4<span>48.6 → 50.0</span></td><td>+5.7</td></tr>
+<tr><th scope="row">Build Tower</th><td class="mxi-score">64.3 → 100.0</td><td>67.1 → 58.6</td></tr>
+<tr><th scope="row">Fasten Screws</th><td class="mxi-score">62.9 → 70.0</td><td>48.6 → 50.0</td></tr>
+<tr><th scope="row">Insert Tubes</th><td class="mxi-score">76.7 → 80.0</td><td>43.3 → 66.7</td></tr>
+<tr><th scope="row">Play Stacking Toy</th><td class="mxi-score">30.0 → 26.7</td><td>53.3 → 53.3</td></tr>
+<tr><th scope="row">Organize Table</th><td class="mxi-score">100.0 → 87.5</td><td>87.5 → 75.0</td></tr>
 </tbody></table></div>
-<p class="small" id="change-definition">Δ is the reduced score minus the original score. The last column compares the two changes before rounding.</p>
-<details class="paired-scenes"><summary>Scores for the 14 matched scenes</summary><div class="table-scroll" role="region" aria-label="Paired scores for Build Tower and Fasten Screws" tabindex="0"><table><thead><tr><th scope="col">Task</th><th scope="col">Seed / layout</th><th scope="col">MXI-RoboICL original → reduced</th><th scope="col">Q0-Preview original → reduced</th></tr></thead><tbody><tr><th scope="row">Build Tower</th><td>0 / L0</td><td>100 → 100</td><td>100 → 100</td></tr>
+<p class="small">For Build Tower and Fasten Screws, we first selected six scenes in which Q0-Preview scored lower with reduced inputs. The means include those six scenes and the remaining eight across both tasks.</p>
+<details class="paired-scenes"><summary>Scores by scene</summary><div class="table-scroll" role="region" aria-label="Paired scores for all 25 scenes" tabindex="0"><table><thead><tr><th scope="col">Task</th><th scope="col">Seed / layout</th><th scope="col">MXI-RoboICL original → reduced</th><th scope="col">Q0-Preview original → reduced</th></tr></thead><tbody>
+<tr><th scope="row">Build Tower</th><td>0 / L0</td><td>100 → 100</td><td>100 → 100</td></tr>
 <tr><th scope="row">Build Tower</th><td>0 / L1</td><td>30 → 100</td><td>100 → 100</td></tr>
 <tr><th scope="row">Build Tower</th><td>0 / L2</td><td>100 → 100</td><td>30 → 100</td></tr>
 <tr><th scope="row">Build Tower</th><td>1 / L0</td><td>100 → 100</td><td>10 → 0</td></tr>
@@ -328,6 +332,17 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <tr><th scope="row">Fasten Screws</th><td>1 / L1</td><td>50 → 100</td><td>100 → 50</td></tr>
 <tr><th scope="row">Fasten Screws</th><td>2 / L0</td><td>20 → 20</td><td>20 → 50</td></tr>
 <tr><th scope="row">Fasten Screws</th><td>2 / L1</td><td>50 → 100</td><td>20 → 0</td></tr>
+<tr><th scope="row">Insert Tubes</th><td>0 / L0</td><td>20 → 40</td><td>100 → 100</td></tr>
+<tr><th scope="row">Insert Tubes</th><td>0 / L1</td><td>100 → 100</td><td>40 → 40</td></tr>
+<tr><th scope="row">Insert Tubes</th><td>0 / L2</td><td>40 → 100</td><td>40 → 100</td></tr>
+<tr><th scope="row">Insert Tubes</th><td>1 / L0</td><td>100 → 100</td><td>20 → 40</td></tr>
+<tr><th scope="row">Insert Tubes</th><td>1 / L1</td><td>100 → 40</td><td>40 → 100</td></tr>
+<tr><th scope="row">Insert Tubes</th><td>1 / L2</td><td>100 → 100</td><td>20 → 20</td></tr>
+<tr><th scope="row">Play Stacking Toy</th><td>0 / L0</td><td>30 → 10</td><td>100 → 100</td></tr>
+<tr><th scope="row">Play Stacking Toy</th><td>0 / L1</td><td>30 → 60</td><td>30 → 30</td></tr>
+<tr><th scope="row">Play Stacking Toy</th><td>0 / L2</td><td>30 → 10</td><td>30 → 30</td></tr>
+<tr><th scope="row">Organize Table</th><td>0 / L0</td><td>100 → 100</td><td>75 → 100</td></tr>
+<tr><th scope="row">Organize Table</th><td>0 / L1</td><td>100 → 75</td><td>100 → 50</td></tr>
 </tbody></table></div></details></div></details></section>
 <section id="simplicity"><h2 data-chapter="04">Static specification length</h2>
 <p>Across the 34 core tasks, the median length of MXI-RoboICL’s static specification is <strong>7,018 characters</strong>. This includes the policy instructions, action interface, official task documentation, and any task-specific notes. It excludes the optional localization and route tools.</p>
