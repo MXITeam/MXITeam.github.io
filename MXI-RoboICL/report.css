@@ -198,6 +198,7 @@ html[data-theme="light"] .contents a.active{color:#17466a;background:#edf4f8;bor
  .benchmark-method .table-scroll table :is(td,th){padding:10px 5px}
  .benchmark-method .table-scroll table :is(td,th):not(:first-child){text-align:right}
 }
+#ablation .detail-content>.table-scroll+p{margin-top:18px}
 .table-scroll .change-table :is(td,th):not(:first-child){text-align:right;white-space:nowrap}
 .change-table th>span{display:block;margin-top:4px;color:var(--muted);font:400 15px/1.4 var(--article-sans);font-variant-numeric:tabular-nums}
 .change-table :is(td,th){vertical-align:middle}

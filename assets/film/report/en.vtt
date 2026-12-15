@@ -3,11 +3,11 @@ WEBVTT
 00:00:01.700 --> 00:00:04.358
 Meet MXI-RoboICL.
 
-00:00:04.638 --> 00:00:08.137
-Our team builds on learning through context, with geometry
+00:00:04.735 --> 00:00:08.180
+Geometry-aware embodied in-context learning
 
-00:00:08.137 --> 00:00:10.770
-that helps robots act more precisely.
+00:00:08.210 --> 00:00:10.015
+for bimanual manipulation.
 
 00:00:12.098 --> 00:00:13.917
 Start with one demonstration.
@@ -126,11 +126,8 @@ The overlay clears, and the recorded arm completes the task.
 On 22 tasks shared with the original report,
 the category-balanced score rose from 50.88 to 80.58.
 
-00:02:43.938 --> 00:02:47.058
+00:02:44.720 --> 00:02:47.180
 MXI-RoboICL.
 
-00:02:47.351 --> 00:02:49.233
-An MXI team upgrade.
-
-00:02:49.538 --> 00:02:50.421
+00:02:48.100 --> 00:02:49.290
 Thank you for watching.

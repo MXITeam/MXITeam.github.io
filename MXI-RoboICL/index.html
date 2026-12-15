@@ -24,7 +24,7 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <link rel="stylesheet" href="scenes.css?v=21">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="editorial.css?v=2"><link rel="stylesheet" href="mxi.css?v=11">
-<link rel="stylesheet" href="context-loop.css?v=5550019f09"><link rel="stylesheet" href="report.css?v=14d46a027f"><script type="module" src="report.js?v=6"></script>
+<link rel="stylesheet" href="context-loop.css?v=5550019f09"><link rel="stylesheet" href="report.css?v=d4bcedd817"><script type="module" src="report.js?v=6"></script>
 <link rel="preload" href="../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="context-loop.js?v=20"></script>
 <script src="opening.js?v=9" defer></script>
@@ -51,10 +51,10 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 <section id="showreel" class="showreel wrap" aria-label="MXI-RoboICL in action">
 <figure class="showreel-figure">
 <video id="showcase-video" controls playsinline preload="none" poster="../assets/film/report/film-poster.jpg?v=d09d855445" aria-label="MXI-RoboICL: method film with English narration, captions and recorded successes">
-<source src="../assets/film/report/film-stream-1080.mp4?v=0bb32a8967" type="video/mp4"><track kind="captions" srclang="en" label="English" default src="../assets/film/report/new-lines.vtt?v=a8c3e89692">
-<a href="../assets/film/report/film-stream-1080.mp4?v=0bb32a8967">Watch the MXI-RoboICL method film</a>
+<source src="../assets/film/report/film-stream-1080.mp4?v=2b5f301327" type="video/mp4"><track kind="captions" srclang="en" label="English" default src="../assets/film/report/new-lines.vtt?v=7e420edf70">
+<a href="../assets/film/report/film-stream-1080.mp4?v=2b5f301327">Watch the MXI-RoboICL method film</a>
 </video>
-<div class="film-links"><a href="../assets/film/report/film-4k.mp4?v=f53590ad42">Watch in 4K ↗</a> <a href="../assets/film/report/en.vtt?v=1e6fd1e474" download>English captions ↓</a></div>
+<div class="film-links"><a href="../assets/film/report/film-4k.mp4?v=b7afba7aee">Watch in 4K ↗</a> <a href="../assets/film/report/en.vtt?v=e4436c8fb6" download>English captions ↓</a></div>
 </figure>
 </section>
 <section id="background" class="opening-overview wrap" aria-label="Overview">
@@ -183,7 +183,7 @@ if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 </figure>
 
 <div class="reading-layout wrap"><article class="prose">
-<section id="method" class="method-chapter"><h2 data-chapter="02" class="method-group-title">Method</h2><h3>Wrist guides</h3><p>MXI-RoboICL marks the nominal grasp center and the inner edges of the finger pads in each wrist image. These projections show the object’s position relative to the gripper. The model also receives the 3D grasp center, the pixel coordinates of the marks, and the distance between the pads.</p>
+<section id="method" class="method-chapter"><h2 data-chapter="02" class="method-group-title">Method</h2><h3>Wrist guides</h3><p>MXI-RoboICL marks the nominal grasp center and the inner edges of the finger pads in each wrist image. These projections show the object’s position relative to the gripper. The model also receives the 3D grasp center, the pixel coordinates of the marks, and the pad separation estimated from the previous gripper command.</p>
 <div class="observation-study" data-wrist-cue="center">
 <div class="wrist-study-heading"><h4>Comparing grasps</h4><span>Recorded model inputs</span></div>
 <div class="wrist-cue-controls" role="group" aria-label="Highlight the same feature in both wrist views">
