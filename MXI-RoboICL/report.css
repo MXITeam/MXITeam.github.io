@@ -198,14 +198,17 @@ html[data-theme="light"] .contents a.active{color:#17466a;background:#edf4f8;bor
  .benchmark-method .table-scroll table :is(td,th){padding:10px 5px}
  .benchmark-method .table-scroll table :is(td,th):not(:first-child){text-align:right}
 }
+#ablation .detail-content>.table-scroll+p{margin-top:18px}
 .table-scroll .change-table :is(td,th):not(:first-child){text-align:right;white-space:nowrap}
-.change-table :is(th,td)>span{display:block;margin-top:4px;color:var(--muted);font:400 15px/1.4 var(--article-sans);font-variant-numeric:tabular-nums}
-.change-table tbody :is(td,th){vertical-align:middle}
-.change-table tbody td:last-child{color:var(--text);font-weight:600}
+.change-table th>span{display:block;margin-top:4px;color:var(--muted);font:400 15px/1.4 var(--article-sans);font-variant-numeric:tabular-nums}
+.change-table :is(td,th){vertical-align:middle}
+.change-table tfoot{font-weight:650;color:var(--text);border-top:2px solid var(--line)}
+.change-table tfoot span{font-weight:500}
 @media(max-width:760px){
- .table-scroll table.change-table:not(.benchmark-table){min-width:590px;font-size:16px}
- .table-scroll table.change-table:not(.benchmark-table) :is(td,th){padding:12px 9px}
- .change-table :is(th,td)>span{font-size:13px}
+ .table-scroll table.change-table:not(.benchmark-table){min-width:0;font-size:clamp(14px,3.8vw,16px)}
+ .table-scroll table.change-table:not(.benchmark-table) :is(td,th){padding:12px 5px}
+ .change-table th>span{font-size:clamp(12px,3vw,13px)}
+ .change-table tfoot span{display:block;font-size:.9em}
 }
 .text-comparison{margin:28px auto 0;font-variant-numeric:tabular-nums}
 .prose .text-comparison figcaption{margin:0 0 22px;max-width:none;font:500 clamp(16px,1.4vw,19px)/1.4 var(--article-sans);color:var(--text)}
